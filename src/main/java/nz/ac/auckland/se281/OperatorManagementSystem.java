@@ -2,6 +2,8 @@ package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
 
+import nz.ac.auckland.se281.Types.Location;
+
 public class OperatorManagementSystem {
 
   //List to track all created operators
@@ -24,6 +26,10 @@ public class OperatorManagementSystem {
 
   public void createOperator(String operatorName, String location) {
     // TODO implement
+
+    //Print the created operator's names
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName);
+
   }
 
   public void viewActivities(String operatorId) {
