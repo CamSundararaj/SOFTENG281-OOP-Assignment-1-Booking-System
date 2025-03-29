@@ -1,12 +1,25 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
+
 public class OperatorManagementSystem {
+
+  //List to track all created operators
+  ArrayList<Operator> allOperators = new ArrayList<Operator>();
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
 
   public void searchOperators(String keyword) {
     // TODO implement
+
+    if(keyword == "*"){
+      //print all operators
+    }
+    else{
+      //Prints there are no operators found
+      MessageCli.OPERATORS_FOUND.printMessage("are","no","s",".");
+    }
   }
 
   public void createOperator(String operatorName, String location) {
