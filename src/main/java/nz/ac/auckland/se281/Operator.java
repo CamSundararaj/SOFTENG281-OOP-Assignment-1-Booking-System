@@ -6,9 +6,6 @@ import nz.ac.auckland.se281.Types.Location;
 
 public class Operator {
 
-  //List to track all created operators
-  // ArrayList<Operator> allOperators = new ArrayList<Operator>();
-
   //Operator main instance fields
   private String operatorName;
   private Location operatorLocation;

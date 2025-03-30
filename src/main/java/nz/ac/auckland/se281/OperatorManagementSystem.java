@@ -12,26 +12,54 @@ public class OperatorManagementSystem {
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
 
+  //Method checks if a given operator should be included in the query
+  public boolean isBeingSearchedFor(String keywordInput, Operator operatorChecking) {
+    //Get name and location of the given operator to check against
+    String opName = operatorChecking.getName().toLowerCase();
+    Location location = operatorChecking.getLocation();
+
+    //Assume operator is not in the query
+    boolean searchedFor = false;
+
+    //The operator is part of the query if the operator-name or location-name/abbreviation contains the given input (All set to lowercase so condition is case-insensitive)
+    //Or if the given input is the * special character to print all operators
+    if (keywordInput.contains("*") || opName.contains(keywordInput) || location.getFullName().toLowerCase().contains(keywordInput) || location.getLocationAbbreviation().toLowerCase().contains(keywordInput)) {
+      searchedFor = true;
+    }
+
+    return searchedFor;
+  }
+
   public void searchOperators(String keyword) {
-    int numOperators = allOperators.size(); //Number of operators created successfully
+    String wordToCheckFor = keyword.trim().toLowerCase(); //Input word formatted to lowercase for comparison and extraneous spaces removed
+    int numOperatorsReturned = 0; //Number of operators returned for a given query
 
-      if (numOperators == 1) {
-        //Prints singular operator found
-        MessageCli.OPERATORS_FOUND.printMessage("is","1","",":");
+    //Counts how many operators will be returned in a query
+    for (Operator tourOperator : allOperators) {
+      if (isBeingSearchedFor(wordToCheckFor, tourOperator)) {
+        numOperatorsReturned++;
       }
-      else if (numOperators > 1) {
-        //Prints there are multiple operators found
-        MessageCli.OPERATORS_FOUND.printMessage("are",""+numOperators,"s",":");
-      }
-      else{
-        //Prints there are no operators found
-        MessageCli.OPERATORS_FOUND.printMessage("are","no","s",".");
-      }
+    } 
 
-      //print all operators
-      for (Operator tourOperator : allOperators) {
+    if (numOperatorsReturned == 1) {
+      //Prints singular operator found
+      MessageCli.OPERATORS_FOUND.printMessage("is","1","",":");
+    }
+    else if (numOperatorsReturned > 1) {
+      //Prints there are multiple operators found
+      MessageCli.OPERATORS_FOUND.printMessage("are",""+numOperatorsReturned,"s",":");
+    }
+    else{
+      //Prints there are no operators found
+      MessageCli.OPERATORS_FOUND.printMessage("are","no","s",".");
+    }
+
+    //print all operators
+    for (Operator tourOperator : allOperators) {
+      if (isBeingSearchedFor(wordToCheckFor, tourOperator)) {
         MessageCli.OPERATOR_ENTRY.printMessage(tourOperator.getName(),tourOperator.getId(),tourOperator.getLocation().getFullName());
       }
+    } 
   }
 
   //Create Operator Function: Takes an inputted string and returns a string of the uppercased initials of each word
@@ -87,7 +115,6 @@ public class OperatorManagementSystem {
   }
 
   public void createOperator(String operatorName, String location) {
-    // TODO implement
     //Get the location enum from the inputted name
     Location locationFound = Location.fromString(location);
 
@@ -97,7 +124,7 @@ public class OperatorManagementSystem {
     //Creates unique id number depending on the location of operator
     String idNum = createUniqueId(locationFound);
 
-    //Creates full operator id with set id-number (does not increment)
+    //Creates full unique operator id
     String fullOperatorId = nameInitials + "-" + locationFound.getLocationAbbreviation() + "-" + idNum;
 
     if(validNewOperator(operatorName,locationFound)){
