@@ -42,6 +42,7 @@ public class OperatorManagementSystem {
       }
     } 
 
+    //Prints relevant number of operators to return for a given search query
     if (numOperatorsReturned == 1) {
       //Prints singular operator found
       MessageCli.OPERATORS_FOUND.printMessage("is","1","",":");
@@ -55,7 +56,7 @@ public class OperatorManagementSystem {
       MessageCli.OPERATORS_FOUND.printMessage("are","no","s",".");
     }
 
-    //print all operators
+    //print all operators for a query
     for (Operator tourOperator : allOperators) {
       if (isBeingSearchedFor(wordToCheckFor, tourOperator)) {
         MessageCli.OPERATOR_ENTRY.printMessage(tourOperator.getName(),tourOperator.getId(),tourOperator.getLocation().getFullName());
@@ -63,7 +64,24 @@ public class OperatorManagementSystem {
     } 
   }
 
-  //Create Operator Function: Takes an inputted string and returns a string of the uppercased initials of each word
+  //Create Operator Method: Checks if inputted operator has a valid name and valid locatoion
+  public boolean HasValidNameAndLocation(String operatorName, String location){
+    boolean isValidNameAndLocation = true; //Assumes input was valid
+
+    //Ensures inputted name has at least 3 characters, and inputted location actually exists, otherwise error is thrown
+    if (operatorName.trim().length() < 3) {
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
+      isValidNameAndLocation = false;
+    }
+    else if (Location.fromString(location) == null){
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
+      isValidNameAndLocation = false;
+    }
+
+    return isValidNameAndLocation;
+  }
+
+  //Create Operator Method: Takes an inputted string and returns a string of the uppercased initials of each word
   public String splitInitials(String name) {
     String[] nameSplit = name.split(" "); //Splits words into an array
     String initials = "";//String to hold initials of each word
@@ -76,7 +94,7 @@ public class OperatorManagementSystem {
     return initials;
   }
 
-  //Ensures the operator to be created has a unique name and location
+  //Create Operator Method: Ensures the operator to be created has a unique name and location
   public boolean validNewOperator(String opName, Location locationFound){
     boolean validOp = true; //Assume operator is unique
 
@@ -90,7 +108,7 @@ public class OperatorManagementSystem {
     return validOp; //Return uniqueness variable
   }
 
-  //Create Operator Function: Finds unqiue id depending on location
+  //Create Operator Method: Finds unqiue id depending on location
   public String createUniqueId(Location location) {
     int locationCount = 1; //Id number count
     String uniqueId = ""; //Id to return
@@ -118,10 +136,9 @@ public class OperatorManagementSystem {
   //Validates and creates a tour operator for a given location, providing each with a unique Id
   public void createOperator(String operatorName, String location) {
 
-    //Ensures name is a minimum of 3 characters long, otherwise it is invalid and error is printed
-    if (operatorName.trim().length() < 3) {
-      MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
-      return;
+    //Ensures inputted name and location meet requirements, otherwise sends error and ends create operator method
+    if (!HasValidNameAndLocation(operatorName,location)) {
+      return; //Ends method if invalid input
     }
 
     //Get the location enum from the inputted name
