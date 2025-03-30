@@ -24,13 +24,29 @@ public class OperatorManagementSystem {
     }
   }
 
+  //Create Operator Function: Takes an inputted string and returns a string of the uppercased initials of each word
+  public String splitInitials(String name) {
+    String[] nameSplit = name.split(" "); //Splits words into an array
+    String initials = "";//String to hold initials of each word
+
+    //Gets capital initials of word and stores them
+    for (String word : nameSplit) {
+      initials += word.toUpperCase().charAt(0);
+    }
+
+    return initials;
+  }
+
   public void createOperator(String operatorName, String location) {
     // TODO implement
     //Get the location enum from the inputted name
     Location locationFound = Location.fromString(location);
 
-    //Print the created operator's names
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName,"",locationFound.getFullName());
+    //splits operator into initials for ID
+    String nameInitials = splitInitials(operatorName);
+
+    //Print the created operator's name, initals, and location
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName,nameInitials,locationFound.getFullName());
 
   }
 
