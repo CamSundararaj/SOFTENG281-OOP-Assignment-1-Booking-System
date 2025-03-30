@@ -45,8 +45,11 @@ public class OperatorManagementSystem {
     //splits operator into initials for ID
     String nameInitials = splitInitials(operatorName);
 
-    //Print the created operator's name, initals, and location
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName,nameInitials,locationFound.getFullName());
+    //Creates full operator id with set id-number (does not increment)
+    String fullOperatorId = nameInitials + "-" + locationFound.getLocationAbbreviation() + "-" + "001";
+
+    //Print the created operator's name, operatorID, and location
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName,fullOperatorId,locationFound.getFullName());
 
   }
 
