@@ -61,6 +61,31 @@ public class OperatorManagementSystem {
     return validOp; //Return uniqueness variable
   }
 
+  //Create Operator Function: Finds unqiue id depending on location
+  public String createUniqueId(Location location) {
+    int locationCount = 1; //Id number count
+    String uniqueId = ""; //Id to return
+    
+    for (Operator operator : allOperators) {
+      if (operator.getLocation().getFullName().equals(location.getFullName())) {
+        locationCount++; //Increments id number for every instance of an operator in the location found
+      }
+    }
+
+    //Adds preceding zeroes to keep id number to 3 digits
+    if (locationCount < 10) {
+      uniqueId = "00";
+    }
+    else if(locationCount < 100) {
+      uniqueId = "0";
+    }
+
+    //Adds id number to string to return
+    uniqueId += locationCount;
+
+    return uniqueId;
+  }
+
   public void createOperator(String operatorName, String location) {
     // TODO implement
     //Get the location enum from the inputted name
@@ -69,8 +94,11 @@ public class OperatorManagementSystem {
     //splits operator into initials for ID
     String nameInitials = splitInitials(operatorName);
 
+    //Creates unique id number depending on the location of operator
+    String idNum = createUniqueId(locationFound);
+
     //Creates full operator id with set id-number (does not increment)
-    String fullOperatorId = nameInitials + "-" + locationFound.getLocationAbbreviation() + "-" + "001";
+    String fullOperatorId = nameInitials + "-" + locationFound.getLocationAbbreviation() + "-" + idNum;
 
     if(validNewOperator(operatorName,locationFound)){
       //Add verified new operator to the list of all created operators
