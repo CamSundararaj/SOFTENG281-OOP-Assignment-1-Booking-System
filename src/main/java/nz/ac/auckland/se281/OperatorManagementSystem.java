@@ -6,13 +6,13 @@ import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
 
-  //List to track all created operators
+  //Array list to track all created operators
   ArrayList<Operator> allOperators = new ArrayList<Operator>();
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
 
-  //Method checks if a given operator should be included in the query
+  //Search-Operators Method: checks if a given operator should be included in the query
   public boolean isBeingSearchedFor(String keywordInput, Operator operatorChecking) {
     //Get name and location of the given operator to check against
     String opName = operatorChecking.getName().toLowerCase();
@@ -30,6 +30,7 @@ public class OperatorManagementSystem {
     return searchedFor;
   }
 
+  //Provided a search query word to see if the current operators name or location contains the given substring, and outputs all relevant operators
   public void searchOperators(String keyword) {
     String wordToCheckFor = keyword.trim().toLowerCase(); //Input word formatted to lowercase for comparison and extraneous spaces removed
     int numOperatorsReturned = 0; //Number of operators returned for a given query
@@ -114,7 +115,15 @@ public class OperatorManagementSystem {
     return uniqueId;
   }
 
+  //Validates and creates a tour operator for a given location, providing each with a unique Id
   public void createOperator(String operatorName, String location) {
+
+    //Ensures name is a minimum of 3 characters long, otherwise it is invalid and error is printed
+    if (operatorName.trim().length() < 3) {
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
+      return;
+    }
+
     //Get the location enum from the inputted name
     Location locationFound = Location.fromString(location);
 
@@ -127,6 +136,7 @@ public class OperatorManagementSystem {
     //Creates full unique operator id
     String fullOperatorId = nameInitials + "-" + locationFound.getLocationAbbreviation() + "-" + idNum;
 
+    //Checks that the operator has a unique name in a unique location
     if(validNewOperator(operatorName,locationFound)){
       //Add verified new operator to the list of all created operators
       allOperators.add(new Operator(operatorName,locationFound,fullOperatorId));
