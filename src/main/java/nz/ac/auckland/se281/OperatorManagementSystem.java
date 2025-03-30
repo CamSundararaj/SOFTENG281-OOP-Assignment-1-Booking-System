@@ -47,6 +47,20 @@ public class OperatorManagementSystem {
     return initials;
   }
 
+  //Ensures the operator to be created has a unique name and location
+  public boolean validNewOperator(String opName, Location locationFound){
+    boolean validOp = true; //Assume operator is unique
+
+    //Check name and location is unique by checking against all created operators
+    for (Operator operator : allOperators) {
+      if ((opName.equals(operator.getName())) && (locationFound.getFullName().equals(operator.getLocation().getFullName()))) {
+        validOp = false; //If name and location is not distinct set unique boolean to false
+      }
+    }
+
+    return validOp; //Return uniqueness variable
+  }
+
   public void createOperator(String operatorName, String location) {
     // TODO implement
     //Get the location enum from the inputted name
@@ -58,11 +72,17 @@ public class OperatorManagementSystem {
     //Creates full operator id with set id-number (does not increment)
     String fullOperatorId = nameInitials + "-" + locationFound.getLocationAbbreviation() + "-" + "001";
 
-    allOperators.add(new Operator(operatorName,locationFound,fullOperatorId));
+    if(validNewOperator(operatorName,locationFound)){
+      //Add verified new operator to the list of all created operators
+      allOperators.add(new Operator(operatorName,locationFound,fullOperatorId));
 
-    //Print the created operator's name, operatorID, and location
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName,fullOperatorId,locationFound.getFullName());
-
+      //Print the created operator's name, operatorID, and location
+      MessageCli.OPERATOR_CREATED.printMessage(operatorName,fullOperatorId,locationFound.getFullName());
+    }
+    else{
+      //If the name and location is not unique, do not create and save the operator
+      MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(operatorName,locationFound.getFullName());
+    }
   }
 
   public void viewActivities(String operatorId) {
