@@ -13,15 +13,25 @@ public class OperatorManagementSystem {
   public OperatorManagementSystem() {}
 
   public void searchOperators(String keyword) {
-    // TODO implement
+    int numOperators = allOperators.size(); //Number of operators created successfully
 
-    if(keyword == "*"){
+      if (numOperators == 1) {
+        //Prints singular operator found
+        MessageCli.OPERATORS_FOUND.printMessage("is","1","",":");
+      }
+      else if (numOperators > 1) {
+        //Prints there are multiple operators found
+        MessageCli.OPERATORS_FOUND.printMessage("are",""+numOperators,"s",":");
+      }
+      else{
+        //Prints there are no operators found
+        MessageCli.OPERATORS_FOUND.printMessage("are","no","s",".");
+      }
+
       //print all operators
-    }
-    else{
-      //Prints there are no operators found
-      MessageCli.OPERATORS_FOUND.printMessage("are","no","s",".");
-    }
+      for (Operator tourOperator : allOperators) {
+        MessageCli.OPERATOR_ENTRY.printMessage(tourOperator.getName(),tourOperator.getId(),tourOperator.getLocation().getFullName());
+      }
   }
 
   //Create Operator Function: Takes an inputted string and returns a string of the uppercased initials of each word
@@ -47,6 +57,8 @@ public class OperatorManagementSystem {
 
     //Creates full operator id with set id-number (does not increment)
     String fullOperatorId = nameInitials + "-" + locationFound.getLocationAbbreviation() + "-" + "001";
+
+    allOperators.add(new Operator(operatorName,locationFound,fullOperatorId));
 
     //Print the created operator's name, operatorID, and location
     MessageCli.OPERATOR_CREATED.printMessage(operatorName,fullOperatorId,locationFound.getFullName());
