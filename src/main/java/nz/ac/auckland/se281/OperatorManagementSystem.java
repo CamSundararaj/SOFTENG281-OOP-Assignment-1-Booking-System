@@ -571,8 +571,50 @@ public class OperatorManagementSystem {
     }
   }
 
+  //Finds whether the reviewId actually belongs to a given review
+  private boolean isValidReviewId(String revId) {
+    //Loop through every review until a match is found
+    for (Review review : allReviews) {
+      if (review.getId().equals(revId)) {
+        return true; //If match is found it is a valid id
+      }
+    }
+
+    return false;
+  }
+
+  //Fins a given review from its id
+  private Review findReviewFromRevId(String revId) {
+    //Loops through every review until a match is found
+    for (Review review : allReviews) {
+      if (review.getId().equals(revId)) {
+        return review; //If match is found return 
+      }
+    }
+
+    return null;
+  }
+
   public void endorseReview(String reviewId) {
-    // TODO implement
+    //If id is invalid throw error
+    if (!isValidReviewId(reviewId)) {
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+      return;
+    }
+
+    //As id is confirmed valid we can find which review it refers to
+    Review givenReview = findReviewFromRevId(reviewId);
+
+    //If the review is not a public review it cannot be endorsed
+    if (!(givenReview instanceof PublicReview)) {
+      MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
+    } else {
+      //Must be public review so can cast to subclass from review
+      PublicReview givenPR = (PublicReview) givenReview;
+
+      givenPR.setEndorsed(); //Endorse the review
+      MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
+    }
   }
 
   public void resolveReview(String reviewId, String response) {
