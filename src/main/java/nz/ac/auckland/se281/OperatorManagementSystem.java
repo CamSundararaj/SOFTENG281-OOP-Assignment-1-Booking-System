@@ -618,7 +618,11 @@ public class OperatorManagementSystem {
   }
 
   public void resolveReview(String reviewId, String response) {
-    // TODO implement
+    //If id is invalid throw error
+    if (!isValidReviewId(reviewId)) {
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+      return;
+    }
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {

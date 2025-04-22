@@ -2,7 +2,7 @@ package nz.ac.auckland.se281;
 
 import nz.ac.auckland.se281.Types.ReviewType;
 
-public class Review {
+abstract class Review {
   //4 Fields shared among any type of review
   protected ReviewType type;
   protected String reviewerName;
