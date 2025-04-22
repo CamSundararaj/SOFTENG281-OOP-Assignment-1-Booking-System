@@ -7,7 +7,7 @@ import nz.ac.auckland.se281.Types.Location;
 public class OperatorManagementSystem {
 
   //Array list to track all created operators
-  ArrayList<Operator> allOperators = new ArrayList<Operator>();
+  public ArrayList<Operator> allOperators = new ArrayList<Operator>();
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
@@ -21,7 +21,8 @@ public class OperatorManagementSystem {
     //Assume operator is not in the query
     boolean searchedFor = false;
 
-    //The operator is part of the query if the operator-name or location-name/abbreviation contains the given input (All set to lowercase so condition is case-insensitive)
+    //The operator is part of the query if the operator-name or location-name/abbreviation-
+    //-contains the given input (All set to lowercase so condition is case-insensitive)
     //Or if the given input is the * special character to print all operators
     if (keywordInput.contains("*") || opName.contains(keywordInput) || location.getFullName().toLowerCase().contains(keywordInput) || location.getLocationAbbreviation().toLowerCase().contains(keywordInput)) {
       searchedFor = true;
@@ -45,35 +46,32 @@ public class OperatorManagementSystem {
     //Prints relevant number of operators to return for a given search query
     if (numOperatorsReturned == 1) {
       //Prints singular operator found
-      MessageCli.OPERATORS_FOUND.printMessage("is","1","",":");
-    }
-    else if (numOperatorsReturned > 1) {
+      MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+    } else if (numOperatorsReturned > 1) {
       //Prints there are multiple operators found
-      MessageCli.OPERATORS_FOUND.printMessage("are",""+numOperatorsReturned,"s",":");
-    }
-    else{
+      MessageCli.OPERATORS_FOUND.printMessage("are", ""+numOperatorsReturned, "s", ":");
+    } else {
       //Prints there are no operators found
-      MessageCli.OPERATORS_FOUND.printMessage("are","no","s",".");
+      MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
     }
 
     //print all operators for a query
     for (Operator tourOperator : allOperators) {
       if (isBeingSearchedFor(wordToCheckFor, tourOperator)) {
-        MessageCli.OPERATOR_ENTRY.printMessage(tourOperator.getName(),tourOperator.getId(),tourOperator.getLocation().getFullName());
+        MessageCli.OPERATOR_ENTRY.printMessage(tourOperator.getName(), tourOperator.getId(), tourOperator.getLocation().getFullName());
       }
     } 
   }
 
   //Create Operator Method: Checks if inputted operator has a valid name and valid locatoion
-  public boolean HasValidNameAndLocation(String operatorName, String location){
+  public boolean hasValidNameAndLocation(String operatorName, String location){
     boolean isValidNameAndLocation = true; //Assumes input was valid
 
     //Ensures inputted name has at least 3 characters, and inputted location actually exists, otherwise error is thrown
     if (operatorName.trim().length() < 3) {
       MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
       isValidNameAndLocation = false;
-    }
-    else if (Location.fromString(location) == null){
+    } else if (Location.fromString(location) == null) {
       MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
       isValidNameAndLocation = false;
     }
@@ -95,7 +93,7 @@ public class OperatorManagementSystem {
   }
 
   //Create Operator Method: Ensures the operator to be created has a unique name and location
-  public boolean validNewOperator(String opName, Location locationFound){
+  public boolean isValidNewOperator(String opName, Location locationFound) {
     boolean validOp = true; //Assume operator is unique
 
     //Check name and location is unique by checking against all created operators
@@ -122,8 +120,7 @@ public class OperatorManagementSystem {
     //Adds preceding zeroes to keep id number to 3 digits
     if (locationCount < 10) {
       uniqueId = "00";
-    }
-    else if(locationCount < 100) {
+    } else if(locationCount < 100) {
       uniqueId = "0";
     }
 
@@ -137,7 +134,7 @@ public class OperatorManagementSystem {
   public void createOperator(String operatorName, String location) {
 
     //Ensures inputted name and location meet requirements, otherwise sends error and ends create operator method
-    if (!HasValidNameAndLocation(operatorName,location)) {
+    if (!hasValidNameAndLocation(operatorName, location)) {
       return; //Ends method if invalid input
     }
 
@@ -154,16 +151,15 @@ public class OperatorManagementSystem {
     String fullOperatorId = nameInitials + "-" + locationFound.getLocationAbbreviation() + "-" + idNum;
 
     //Checks that the operator has a unique name in a unique location
-    if(validNewOperator(operatorName,locationFound)){
+    if(isValidNewOperator(operatorName,locationFound)) {
       //Add verified new operator to the list of all created operators
-      allOperators.add(new Operator(operatorName,locationFound,fullOperatorId));
+      allOperators.add(new Operator(operatorName, locationFound, fullOperatorId));
 
       //Print the created operator's name, operatorID, and location
-      MessageCli.OPERATOR_CREATED.printMessage(operatorName,fullOperatorId,locationFound.getFullName());
-    }
-    else{
+      MessageCli.OPERATOR_CREATED.printMessage(operatorName, fullOperatorId, locationFound.getFullName());
+    } else {
       //If the name and location is not unique, do not create and save the operator
-      MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(operatorName,locationFound.getFullName());
+      MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(operatorName, locationFound.getFullName());
     }
   }
 

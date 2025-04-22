@@ -19,17 +19,17 @@ public class Operator {
   }
 
   //Returns name of given operator
-  public String getName(){
+  public String getName() {
     return this.operatorName;
   }
 
   //Returns location enum of given operator
-  public Location getLocation(){
+  public Location getLocation() {
     return this.operatorLocation;
   }
 
   //Returns the full ID associated with the operator
-  public String getId(){
+  public String getId() {
     return this.operatorId;
   }
 }
