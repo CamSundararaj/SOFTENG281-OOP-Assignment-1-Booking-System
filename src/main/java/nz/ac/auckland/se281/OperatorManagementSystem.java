@@ -361,7 +361,7 @@ public class OperatorManagementSystem {
     
     //Counts how many activities fulfill the search condition
     for (Activity ac : allActivities) {
-       //Finds operator for a given activity
+      //Finds operator for a given activity
       Operator givenOpforActivities = findOperatorByAcId(ac.getId());
 
       if (isAnActivityBeingSearchedFor(keyword, ac.getName(), ac.getType(), givenOpforActivities)) {
@@ -407,8 +407,26 @@ public class OperatorManagementSystem {
     // TODO implement
   }
 
+
+  //Returns the activity represented by the given unique id
+  private Activity findActivitybyActivityId(String acId) {
+    //Loop through every activity until activity id matches, then return that activity
+    for (Activity ac : allActivities) {
+      if (ac.getId().equals(acId)) {
+        return ac;
+      }
+    }
+
+    //If no activity matches, null is returned
+    return null;
+  }
+
   public void displayReviews(String activityId) {
-    // TODO implement
+    //Find the activity for which reviews will be displayed
+    Activity givenAc = findActivitybyActivityId(activityId);
+
+    //Automatically set it so no reviews are available or set
+    MessageCli.REVIEWS_FOUND.printMessage("are","no","s",givenAc.getName());
   }
 
   public void endorseReview(String reviewId) {
