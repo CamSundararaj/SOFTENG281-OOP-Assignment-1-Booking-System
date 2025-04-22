@@ -395,6 +395,19 @@ public class OperatorManagementSystem {
     }
   }
 
+  //Returns the activity represented by the given unique id
+  private Activity findActivitybyActivityId(String acId) {
+    //Loop through every activity until activity id matches, then return that activity
+    for (Activity ac : allActivities) {
+      if (ac.getId().equals(acId)) {
+        return ac;
+      }
+    }
+
+    //If no activity matches, null is returned
+    return null;
+  }
+
   //Returns whether an activity exists for a given activity id
   private boolean hasValidAcId(String acId) {
     for (Activity ac : allActivities) {
@@ -414,6 +427,13 @@ public class OperatorManagementSystem {
     if(!hasValidAcId(activityId)){
       return;
     }
+
+    //Finds the activity for which the review is being added-
+    //-so that activity fields can be utilised
+    Activity givenAcToReview = findActivitybyActivityId(activityId);
+
+    //Prints successful public review message
+    MessageCli.REVIEW_ADDED.printMessage("Public",givenAcToReview.getId(),givenAcToReview.getName());
   }
 
   public void addPrivateReview(String activityId, String[] options) {
@@ -422,20 +442,6 @@ public class OperatorManagementSystem {
 
   public void addExpertReview(String activityId, String[] options) {
     // TODO implement
-  }
-
-
-  //Returns the activity represented by the given unique id
-  private Activity findActivitybyActivityId(String acId) {
-    //Loop through every activity until activity id matches, then return that activity
-    for (Activity ac : allActivities) {
-      if (ac.getId().equals(acId)) {
-        return ac;
-      }
-    }
-
-    //If no activity matches, null is returned
-    return null;
   }
 
   public void displayReviews(String activityId) {
