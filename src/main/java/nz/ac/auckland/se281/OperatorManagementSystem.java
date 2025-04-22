@@ -9,6 +9,9 @@ public class OperatorManagementSystem {
   //Array list to track all created operators
   private ArrayList<Operator> allOperators = new ArrayList<Operator>();
 
+  //Array list to track all activities
+  private ArrayList<Activity> allActivities = new ArrayList<Activity>();
+
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
 
@@ -195,6 +198,11 @@ public class OperatorManagementSystem {
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
+    if (!hasValidOperatorId(operatorId)) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
+      return;
+    }
+
     //Automatically assumes inputted activity name is invalid and prints error
     MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
   }
