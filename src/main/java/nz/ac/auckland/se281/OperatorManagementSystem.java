@@ -14,6 +14,9 @@ public class OperatorManagementSystem {
   //Array list to track all activities
   private ArrayList<Activity> allActivities = new ArrayList<Activity>();
 
+  //Array list to track all Reviews
+  private ArrayList<Review> allReviews = new ArrayList<Review>();
+
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
 
@@ -411,7 +414,7 @@ public class OperatorManagementSystem {
   //Returns whether an activity exists for a given activity id
   private boolean hasValidAcId(String acId) {
     for (Activity ac : allActivities) {
-      if(ac.getId().equals(acId)){
+      if (ac.getId().equals(acId)) {
         //If an activity is found with the same unique qualifier then it must exist
         return true;
       }
@@ -424,7 +427,7 @@ public class OperatorManagementSystem {
 
   public void addPublicReview(String activityId, String[] options) {
     //Checks for valid activity id to add review, if not throws error
-    if(!hasValidAcId(activityId)){
+    if (!hasValidAcId(activityId)) {
       return;
     }
 
@@ -436,12 +439,12 @@ public class OperatorManagementSystem {
     String reviewId = givenAcToReview.getId() + "R1";
 
     //Prints successful public review message
-    MessageCli.REVIEW_ADDED.printMessage("Public",reviewId,givenAcToReview.getName());
+    MessageCli.REVIEW_ADDED.printMessage("Public", reviewId, givenAcToReview.getName());
   }
 
   public void addPrivateReview(String activityId, String[] options) {
     //Checks for valid activity id to add review, if not throws error
-    if(!hasValidAcId(activityId)){
+    if (!hasValidAcId(activityId)) {
       return;
     }
 
@@ -453,12 +456,12 @@ public class OperatorManagementSystem {
     String reviewId = givenAcToReview.getId() + "R1";
 
     //Prints successful private review message
-    MessageCli.REVIEW_ADDED.printMessage("Private",reviewId,givenAcToReview.getName());
+    MessageCli.REVIEW_ADDED.printMessage("Private", reviewId, givenAcToReview.getName());
   }
 
   public void addExpertReview(String activityId, String[] options) {
     //Checks for valid activity id to add review, if not throws error
-    if(!hasValidAcId(activityId)){
+    if (!hasValidAcId(activityId)) {
       return;
     }
 
@@ -470,7 +473,7 @@ public class OperatorManagementSystem {
     String reviewId = givenAcToReview.getId() + "R1";
 
     //Prints successful expert review message
-    MessageCli.REVIEW_ADDED.printMessage("Expert",reviewId,givenAcToReview.getName());
+    MessageCli.REVIEW_ADDED.printMessage("Expert", reviewId, givenAcToReview.getName());
   }
 
   public void displayReviews(String activityId) {
@@ -478,7 +481,7 @@ public class OperatorManagementSystem {
     Activity givenAc = findActivitybyActivityId(activityId);
 
     //Automatically set it so no reviews are available or set
-    MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s",givenAc.getName());
+    MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", givenAc.getName());
   }
 
   public void endorseReview(String reviewId) {
