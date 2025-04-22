@@ -294,6 +294,8 @@ public class OperatorManagementSystem {
       return;
     }
 
+    activityName = activityName.trim(); //Remove extraneous spaces from activity name
+
     String activityId = ""; //Every activity has a unique id
 
     //Get Activity type enum from given string type
@@ -317,7 +319,7 @@ public class OperatorManagementSystem {
   private boolean isAnActivityBeingSearchedFor(String keyword, String acName, ActivityType acType, Operator acOperator){
     Location location = acOperator.getLocation();
 
-    keyword = keyword.toLowerCase(); //Keep all strings lowercase so they are comparable
+    keyword = keyword.trim().toLowerCase(); //Keep all strings lowercase so they are comparable, and remove extra spaces
     
 
     if (keyword.equals("*")) { // * returns all activities so the given activiy is always being searched for

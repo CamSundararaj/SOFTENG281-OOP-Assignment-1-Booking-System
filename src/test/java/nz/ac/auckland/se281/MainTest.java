@@ -17,7 +17,7 @@ import org.junit.runners.Suite.SuiteClasses;
   MainTest.Task1.class,
   MainTest.Task2.class,
   // MainTest.Task3.class,
-  // MainTest.YourTests.class, // Uncomment this line to run your own tests
+  MainTest.YourTests.class, // Uncomment this line to run your own tests
 })
 public class MainTest {
 
@@ -966,8 +966,250 @@ public class MainTest {
     @Override
     public void reset() {}
 
-    @Test
-    public void T4_01_add_your_own_tests_as_needed() throws Exception {}
+    //Peer review tests
+     // tests if the activity duplicate checks disregard spaces
+     @Test
+     public void T2_01_create_activity_invalid_activity_name() throws Exception {
+       runCommands(
+           CREATE_OPERATOR,
+           "'West Auckland Camel Treks'",
+           "'AKL'",
+           CREATE_ACTIVITY,
+           "'     Hi     '",
+           "Adventure",
+           "'WACT-AKL-001'",
+           EXIT);
+       assertContains("Activity not created");
+       assertDoesNotContain("Successfully created activity", true);
+     }
+
+     // tests whether the activity name creation ignores spaces
+     @Test
+     public void T2_02_create_activity_extra_spaces_in_name() throws Exception {
+       runCommands(
+           CREATE_OPERATOR,
+           "'West Auckland Camel Treks'",
+           "'AKL'",
+           CREATE_ACTIVITY,
+           "'     Sunset Camel Trek     '",
+           "Adventure",
+           "'WACT-AKL-001'",
+           EXIT);
+       assertContains("Successfully created activity 'Sunset Camel Trek'");
+       assertDoesNotContain("Successfully created activity '     Sunset Camel Trek     '", true);
+     }
+
+     // Tests if the other type is correctly utilised
+     @Test
+     public void T2_03_create_activity_unknown_activity_type() throws Exception {
+       runCommands(
+           CREATE_OPERATOR,
+           "'West Auckland Camel Treks'",
+           "'AKL'",
+           CREATE_ACTIVITY,
+           "'Sunset Camel Trek'",
+           "ajsdoifjaoisdfjaosidfj",
+           "'WACT-AKL-001'",
+           EXIT);
+       assertContains("Successfully created activity");
+       assertContains("'Other'");
+       assertDoesNotContain("Activity not created", true);
+     }
+
+     // Tests if the activity type is case insensitive
+     @Test
+     public void T2_04_create_activity_random_case_activity_type() throws Exception {
+       runCommands(
+           CREATE_OPERATOR,
+           "'West Auckland Camel Treks'",
+           "'AKL'",
+           CREATE_ACTIVITY,
+           "'Sunset Camel Trek'",
+           "aDVeNTuRe",
+           "'WACT-AKL-001'",
+           EXIT);
+       assertContains("Successfully created activity");
+       assertContains("'Adventure'");
+       assertDoesNotContain("Activity not created", true);
+     }
+
+     // Tests if the operator ID searching only searches IDs, and not the full operator details
+     @Test
+     public void T2_05_view_activity_weird_operator_name() throws Exception {
+       runCommands(
+           CREATE_OPERATOR, "'WACT-AKL-001'", "'AKL'", VIEW_ACTIVITIES, "'WACT-AKL-001'", EXIT);
+       assertContains("Operator not found: 'WACT-AKL-001' is an invalid operator ID.");
+       assertDoesNotContain("Successfully created activity", true);
+       assertDoesNotContain("There are no matching activities found.");
+     }
+
+     // Tests if the activity searching includes searching for the english name of the location
+     @Test
+     public void T2_06_search_activities_found_keyword_location_english() throws Exception {
+       runCommands(
+           unpack(
+               CREATE_14_OPERATORS, CREATE_27_ACTIVITIES, SEARCH_ACTIVITIES, "WELLINGton", EXIT));
+       // assertContains("There are 2 matching activities found:");
+       assertContains(
+           "* Jumping Through Political Loopholes: [PBJ-WLG-001-001/Culture] offered by Parliament"
+               + " Bungee Jump");
+       assertContains(
+           "* Politics with a View: [PBJ-WLG-001-002/Scenic] offered by Parliament Bungee Jump");
+       assertDoesNotContain("There are no matching activities found.", true);
+     }
+
+     // Tests if the activity searching includes searching for the abbreviation of the location
+     @Test
+     public void T2_07_search_activities_found_keyword_location_abbreviation() throws Exception {
+       runCommands(
+           unpack(CREATE_14_OPERATORS, CREATE_27_ACTIVITIES, SEARCH_ACTIVITIES, "WlG", EXIT));
+       // assertContains("There are 2 matching activities found:");
+       assertContains(
+           "* Jumping Through Political Loopholes: [PBJ-WLG-001-001/Culture] offered by Parliament"
+               + " Bungee Jump");
+       assertContains(
+           "* Politics with a View: [PBJ-WLG-001-002/Scenic] offered by Parliament Bungee Jump");
+       assertDoesNotContain("There are no matching activities found.", true);
+     }
+
+     // check if the activity searching includes searching for mixed capitalisation of special
+     // characters
+     @Test
+     public void T2_08_search_activities_found_keyword_special_character() throws Exception {
+       runCommands(
+           unpack(
+               CREATE_14_OPERATORS,
+               CREATE_27_ACTIVITIES,
+               SEARCH_ACTIVITIES,
+               "'Ā'",
+               // "Auckland",
+               EXIT));
+       assertContains("There are 4 matching activities found:");
+       assertContains("Bethells Beach Camel Trek");
+       assertContains("Sky Tower Base Jumping");
+       assertContains("Flaming Feast");
+       assertContains("Lava Lookout Walk");
+     }
+
+     // Checks if the activity searching matches the operator name
+     @Test
+     public void T2_09_search_activities_operator_name() throws Exception {
+       runCommands(
+           unpack(
+               CREATE_14_OPERATORS,
+               CREATE_27_ACTIVITIES,
+               SEARCH_ACTIVITIES,
+               "'West Auckland Camel Treks'",
+               // "Auckland",
+               EXIT));
+       assertContains("There are no matching activities found.");
+       assertDoesNotContain("found:");
+     }
+
+     // test whether the activity name is case sensitive when searching activities
+     @Test
+     public void T2_10_search_activities_activity_name_case_sensitive() throws Exception {
+       runCommands(
+           unpack(
+               CREATE_14_OPERATORS,
+               CREATE_27_ACTIVITIES,
+               SEARCH_ACTIVITIES,
+               "'bethells beach camel trek'",
+               // "Auckland",
+               EXIT));
+       assertContains("There is 1 matching activity found:");
+       assertContains("Bethells Beach Camel Trek");
+       assertDoesNotContain("There are no matching activities found.", true);
+     }
+
+     // test whether the activity type is case sensitive when searching activities
+     @Test
+     public void T2_11_search_activities_activity_type_case_sensitive() throws Exception {
+       runCommands(
+           unpack(
+               CREATE_14_OPERATORS,
+               CREATE_27_ACTIVITIES,
+               SEARCH_ACTIVITIES,
+               "'adventURE'",
+               // "Auckland",
+               EXIT));
+
+       assertContains("There are 5 matching activities found:");
+       assertContains(
+           "  * Bethells Beach Camel Trek: [WACT-AKL-001-001/Adventure] offered by West Auckland"
+               + " Camel Treks");
+       assertContains(
+           "  * Sky Tower Base Jumping: [WACT-AKL-001-002/Adventure] offered by West Auckland"
+               + " Camel Treks");
+       assertContains(
+           "  * The Frodo Jump: [HST-HLZ-002-001/Adventure] offered by Hobbiton Skydiving Tours");
+       assertContains(
+           "  * River Rush: [ARWR-CHC-002-003/Adventure] offered by Avon River Whitewater"
+               + " Rafting");
+       assertContains(
+           "  * Snowy Slide: [DPP-DUD-001-003/Adventure] offered by Dunedin Penguin Parade");
+       assertDoesNotContain("There are no matching activities found.", true);
+     }
+
+     // test whether searching activities with partial matching works
+     @Test
+     public void T2_12_search_activities_partial_matching() throws Exception {
+       runCommands(
+           unpack(
+               CREATE_14_OPERATORS,
+               CREATE_27_ACTIVITIES,
+               SEARCH_ACTIVITIES,
+               "'eaCH CAmel'",
+               SEARCH_ACTIVITIES,
+               "'aDVen'",
+               SEARCH_ACTIVITIES,
+               "dunED",
+               EXIT));
+       assertContains("There is 1 matching activity found:");
+       assertContains(
+           "  * Bethells Beach Camel Trek: [WACT-AKL-001-001/Adventure] offered by West Auckland"
+               + " Camel Treks");
+       assertContains("There are 5 matching activities found:");
+       assertContains(
+           "  * Bethells Beach Camel Trek: [WACT-AKL-001-001/Adventure] offered by West Auckland"
+               + " Camel Treks");
+       assertContains(
+           "  * Sky Tower Base Jumping: [WACT-AKL-001-002/Adventure] offered by West Auckland"
+               + " Camel Treks");
+       assertContains(
+           "  * The Frodo Jump: [HST-HLZ-002-001/Adventure] offered by Hobbiton Skydiving Tours");
+       assertContains(
+           "  * River Rush: [ARWR-CHC-002-003/Adventure] offered by Avon River Whitewater"
+               + " Rafting");
+       assertContains(
+           "  * Snowy Slide: [DPP-DUD-001-003/Adventure] offered by Dunedin Penguin Parade");
+       assertContains("There are 3 matching activities found:");
+       assertContains("* Penguin Pies: [DPP-DUD-001-001/Food] offered by Dunedin Penguin Parade");
+       assertContains(
+           "  * Waddling Wonders: [DPP-DUD-001-002/Wildlife] offered by Dunedin Penguin Parade");
+       assertContains(
+           "  * Snowy Slide: [DPP-DUD-001-003/Adventure] offered by Dunedin Penguin Parade");
+       assertDoesNotContain("There are no matching activities found.", true);
+     }
+
+     // Test whether the keyword is trimmed when searching for activities
+     @Test
+     public void T2_13_search_activities_surrounding_spaces() throws Exception {
+       runCommands(
+           unpack(
+               CREATE_14_OPERATORS,
+               CREATE_27_ACTIVITIES,
+               SEARCH_ACTIVITIES,
+               "'     Auckland     '",
+               // "Auckland",
+               EXIT));
+       assertContains("There are 4 matching activities found:");
+       assertContains("Bethells Beach Camel Trek");
+       assertContains("Sky Tower Base Jumping");
+       assertContains("Flaming Feast");
+       assertContains("Lava Lookout Walk");
+       assertDoesNotContain("There are no matching activities found.", true);
+     }
   }
 
   private static final Object[] CREATE_14_OPERATORS =
