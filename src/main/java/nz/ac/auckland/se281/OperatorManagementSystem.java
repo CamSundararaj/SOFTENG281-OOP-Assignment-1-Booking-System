@@ -461,7 +461,7 @@ public class OperatorManagementSystem {
     String reviewText = options[3];
 
     //Create new public review
-    Review givenPublicReview = new Review(ReviewType.PUBLIC, reviewerName, reviewText, reviewId);
+    Review givenPublicReview = new PublicReview(ReviewType.PUBLIC, reviewerName, reviewText, reviewId, anonymousBoolText, ratingUnrounded);
 
     //Adds new review to master list
     allReviews.add(givenPublicReview);
@@ -490,7 +490,7 @@ public class OperatorManagementSystem {
     String followUpBoolText = options[4];
 
     //Create new public review
-    Review givenPrivateReview = new Review(ReviewType.PRIVATE, reviewerName, reviewText, reviewId);
+    Review givenPrivateReview = new Review(ReviewType.PRIVATE, reviewerName, reviewText, reviewId, ratingUnrounded);
 
     //Adds new review to master list
     allReviews.add(givenPrivateReview);
@@ -518,7 +518,7 @@ public class OperatorManagementSystem {
     String wouldReccomendBoolText = options[3];
 
     //Create new public review
-    Review givenExpertReview = new Review(ReviewType.EXPERT, reviewerName, reviewText, reviewId);
+    Review givenExpertReview = new Review(ReviewType.EXPERT, reviewerName, reviewText, reviewId, ratingUnrounded);
 
     //Adds new review to master list
     allReviews.add(givenExpertReview);

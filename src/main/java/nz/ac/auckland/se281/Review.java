@@ -3,18 +3,28 @@ package nz.ac.auckland.se281;
 import nz.ac.auckland.se281.Types.ReviewType;
 
 public class Review {
-  //3 Fields shared among any type of review
+  //4 Fields shared among any type of review
   protected ReviewType type;
   protected String reviewerName;
   protected String reviewText;
+  protected int rating;
   protected String id;
 
-  public Review(ReviewType type, String reviewerName, String reviewText, String id) {
-    //Constructor method for 3 instance fields
+  public Review(ReviewType type, String reviewerName, String reviewText, String id, int ratingUnrounded) {
+    //Constructor method for 4 instance fields
     this.type = type;
     this.reviewerName = reviewerName;
     this.reviewText = reviewText;
     this.id = id;
+
+    //Adjust to nearest valid rating
+    if(ratingUnrounded < 1) {
+      rating = 1;
+    } else if (ratingUnrounded > 5) {
+      rating = 5;
+    } else{
+      rating = ratingUnrounded;
+    }
   }
   
   //Returns a review instance's id
