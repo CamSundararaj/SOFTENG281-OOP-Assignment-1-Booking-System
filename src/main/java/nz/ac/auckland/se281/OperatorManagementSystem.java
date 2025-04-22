@@ -188,7 +188,7 @@ public class OperatorManagementSystem {
   public void viewActivities(String operatorId) {
     //Checks if inputted id is valid
     if(!hasValidOperatorId(operatorId)){
-      //Throws error if id is invalid
+      //Throws error if id is invalid (doesn't exist)
       MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
       return;
     }
@@ -197,14 +197,32 @@ public class OperatorManagementSystem {
     MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
   }
 
+
+  //Checks if inputted activity name meets length requirement
+  private boolean hasValidActivityName(String acName) {
+    if (acName.trim().length() < 3) {
+      //If length requirement is not met (surrounding spaces not included) return false
+      return false;
+    } else {
+      //If name is long enough return true
+      return true;
+    }
+  }
+
   public void createActivity(String activityName, String activityType, String operatorId) {
+    //Checks if inputted id is valid
     if (!hasValidOperatorId(operatorId)) {
+      //Throw error if id is invalid (doesn't exist)
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
       return;
+    } 
+    
+    //Checks if inputted name is valid
+    if (!hasValidActivityName(activityName)) {
+      //Throw error if name is invalid (too short)
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+      return;
     }
-
-    //Automatically assumes inputted activity name is invalid and prints error
-    MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
   }
 
   public void searchActivities(String keyword) {
