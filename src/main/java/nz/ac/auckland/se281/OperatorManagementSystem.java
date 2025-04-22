@@ -234,6 +234,7 @@ public class OperatorManagementSystem {
 
     //Prints all relevant activities in correct format
     for(Activity ac : allActivities){
+      //If the activity id has the operator id then it should be printed (belongs to that operator)
       if (ac.getId().contains(operatorId)) {
         MessageCli.ACTIVITY_ENTRY.printMessage(ac.getName(), ac.getId(), ac.getType().toString(), givenOpforActivities.getName());     
       }
@@ -250,6 +251,30 @@ public class OperatorManagementSystem {
       //If name is long enough return true
       return true;
     }
+  }
+
+  private String createActivityIdNum(String operatorId) {
+    int activityCount = 1; //Id number count
+    String uniqueId = ""; //Id to return
+    
+    for (Activity activity : allActivities) {
+      if (activity.getId().contains(operatorId)) {
+        //Increments id number for every instance of an activity in the operator found
+        activityCount++;
+      }
+    }
+
+    //Adds preceding zeroes to keep id number to 3 digits
+    if (activityCount < 10) {
+      uniqueId = "00";
+    } else if (activityCount < 100) {
+      uniqueId = "0";
+    }
+
+    //Adds id number to string to return
+    uniqueId += activityCount;
+
+    return uniqueId; //Return activity unique id
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
@@ -271,8 +296,8 @@ public class OperatorManagementSystem {
     ActivityType acType = ActivityType.fromString(activityType); //Get Activity type enum from given string type
     Operator givenOpThatsCreatingActtivity = findOperatorById(operatorId); //Finds which operator is making a new activity
 
-    //Creates default activity id of 1
-    activityId = operatorId + "-001";
+    //Creates activity with incrementing id number based on how many activities an operator has
+    activityId = operatorId + "-" + createActivityIdNum(operatorId);
 
     //Adds new activity to full list
     allActivities.add(new Activity(activityName, acType, activityId));
