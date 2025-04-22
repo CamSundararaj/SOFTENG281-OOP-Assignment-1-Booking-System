@@ -660,11 +660,53 @@ public class OperatorManagementSystem {
     }
   }
 
+  //Finds what location the activity of a review is in
+  private Location findReviewLocationn(Review review) {
+    for (Operator operator : allOperators) {
+      if (review.getId().contains(operator.getId())) {
+        return operator.getLocation(); //If the operator Id is in the review Id they must be connected
+      }
+    }
+
+    return null;
+  }
+
+  //Finds what activity a given review is reviewing
+  private Activity findActivityFromReview(Review review) {
+    for (Activity activity : allActivities) {
+      if (review.getId().contains(activity.getId())) {
+        return activity; //If the activity id is in the review Id they must be connected
+      }
+    }
+
+
+    return null;
+  }
+
   public void displayTopActivities() {
+    Activity topActivity = null; //Holds the top activity
+    int topRating = 0; //Holds rating
+
     //Goes through each location enum value and prints top activity by average score
-    for(Location location : Location.values()) {
-      //Autoset to print there are no reviewed activies
-      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.getFullName());
+    for (Location location : Location.values()) {
+      topRating = 0; //Reset rating avg every location
+
+      //Loops through every review
+      for (Review review : allReviews) {
+        //Checks if the location of a activity's review is the same as the current location checking against
+        if (findReviewLocationn(review).getNameEnglish().equals(location.getNameEnglish())) {
+          topRating = review.getRating(); //If a review is found in a location set rating to that
+          topActivity = findActivityFromReview(review); //If a review is found, set top activity to whatever it is reviewing
+        }
+      }
+      
+      //0 top rating means no reviews were found in a location (min 1)
+      if (topRating == 0) { 
+        MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.getFullName());
+      } else {
+        //Print whatever the top rating and activity found were for that location
+        MessageCli.TOP_ACTIVITY.printMessage(location.getFullName(), topActivity.getName(), "" + topRating);
+      }
     }
   }
 }

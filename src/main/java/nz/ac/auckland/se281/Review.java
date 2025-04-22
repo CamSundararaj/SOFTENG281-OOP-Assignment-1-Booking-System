@@ -32,6 +32,11 @@ abstract class Review {
     return this.id;
   }
 
+  //Returns a review instance's id
+  public int getRating() {
+    return this.rating;
+  }
+
   //Prints succesful creation message
   public void printAddReview(String acName) {
     MessageCli.REVIEW_ADDED.printMessage(this.type.toString(), this.id, acName);
