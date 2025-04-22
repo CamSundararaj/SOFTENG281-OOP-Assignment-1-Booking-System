@@ -609,7 +609,7 @@ public class OperatorManagementSystem {
     if (!(givenReview instanceof PublicReview)) {
       MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
     } else {
-      //Must be public review so can cast to subclass from review
+      //Must be public review, so can cast to subclass from review
       PublicReview givenPublicReview = (PublicReview) givenReview;
 
       givenPublicReview.setEndorsed(); //Endorse the review
@@ -631,7 +631,7 @@ public class OperatorManagementSystem {
     if (!(givenReview instanceof PrivateReview)) {
       MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
     } else {
-      //Must be private review so can cast to subclass from review
+      //Must be private review, so can cast to subclass from review
       PrivateReview givenPrivateReview = (PrivateReview) givenReview;
 
       givenPrivateReview.setResolveMessage(response); //Resolve the review
@@ -644,6 +644,19 @@ public class OperatorManagementSystem {
     if (!isValidReviewId(reviewId)) {
       MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
       return;
+    }
+
+    //As id is confirmed valid we can find which review it refers to
+    Review givenReview = findReviewFromRevId(reviewId);
+
+    if (!(givenReview instanceof ExpertReview)) {
+      MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId);
+    } else {
+      //Must be Expert review, so can cast to subclass from review
+      ExpertReview givenExpertReview = (ExpertReview) givenReview;
+
+      givenExpertReview.setImage(imageName);; //Upload the image
+      MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName,reviewId); //Succesful upload
     }
   }
 

@@ -1,8 +1,11 @@
 package nz.ac.auckland.se281;
+import java.util.ArrayList;
+
 import nz.ac.auckland.se281.Types.ReviewType;
 
 public class ExpertReview extends Review {
   private boolean wouldRecommend;
+  private String image = null;
 
   public ExpertReview(String reviewerName, String reviewText, String id, int ratingUnrounded, String wouldRecommendBoolText) {
     //Calls super constructor for main review info
@@ -16,6 +19,11 @@ public class ExpertReview extends Review {
     }
   }
 
+  //Sets the expert review image to the given image
+  public void setImage(String imgName) {
+    image = imgName;
+  }
+
   @Override
   public void displayReview() {
     //Display base info first
@@ -24,6 +32,11 @@ public class ExpertReview extends Review {
     //Display if recommended
     if (wouldRecommend) {
       MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
+    }
+
+    //Display all images related to a given expert review
+    if (image != null) {
+      MessageCli.REVIEW_ENTRY_IMAGES.printMessage(image);
     }
   }
 }
