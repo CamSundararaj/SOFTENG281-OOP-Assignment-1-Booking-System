@@ -522,7 +522,7 @@ public class OperatorManagementSystem {
     String wouldReccomendBoolText = options[3];
 
     //Create new public review
-    Review givenExpertReview = new Review(ReviewType.EXPERT, reviewerName, reviewText, reviewId, ratingUnrounded);
+    Review givenExpertReview = new ExpertReview(reviewerName, reviewText, reviewId, ratingUnrounded, wouldReccomendBoolText);
 
     //Adds new review to master list
     allReviews.add(givenExpertReview);

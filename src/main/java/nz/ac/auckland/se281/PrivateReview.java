@@ -2,7 +2,7 @@ package nz.ac.auckland.se281;
 
 import nz.ac.auckland.se281.Types.ReviewType;
 
-public class PrivateReview extends Review{
+public class PrivateReview extends Review {
   private String email;
   private boolean followUp;
 

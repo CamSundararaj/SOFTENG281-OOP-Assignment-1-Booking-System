@@ -15,5 +15,10 @@ public class PublicReview extends Review {
     } else {
       anonymous = false;
     }
+
+    //Reviews set to be anonymous have hidden names
+    if (anonymous) {
+      this.reviewerName = "Anonymous";
+    }
   }
 }
