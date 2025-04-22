@@ -313,9 +313,41 @@ public class OperatorManagementSystem {
 
   }
 
+  //Whether or not the given activity meets the search criteria via keyword
+  private boolean isAnActivityBeingSearchedFor(String keyword){
+    keyword = keyword.toLowerCase(); //Keep all strings lowercase so they are comparable
+
+    if (keyword.equals("*")) {
+      // * returns all activities so the given activiy is always being searched for
+      return true; 
+    }
+
+    //If not being searched for, don't return to user
+    return false;
+  }
+
+  //The SEARCH_ACTIVITIES command searches for activities by keyword in the activity name or type or operator location.
   public void searchActivities(String keyword) {
-    //Automatically prints there are no activities found
-    MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+    int numActivitiesFound = 0;
+    
+    //Counts how many activities fulfill the search condition
+    for(Activity ac : allActivities) {
+      if (isAnActivityBeingSearchedFor(keyword)) {
+        numActivitiesFound++;
+      }
+    }
+
+    //Prints found message depending on how many activities there are to print
+    if (numActivitiesFound == 1) {
+      //Prints there is a singular activity found
+      MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+    } else if (numActivitiesFound >= 2) {
+      //Prints there are multiple activities found
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "" + numActivitiesFound, "ies", ":");
+    } else {
+      //Prints there are no activities found
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+    }
   }
 
   public void addPublicReview(String activityId, String[] options) {
