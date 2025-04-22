@@ -432,8 +432,8 @@ public class OperatorManagementSystem {
     int numReviewsforAc = 1; //Assumes the review is the first review
 
     //Loop through every review, if a review is found for an activity increment number of reviews
-    for(Review re : allReviews){
-      if(re.getId().contains(ac.getId())) {
+    for (Review re : allReviews) {
+      if (re.getId().contains(ac.getId())) {
         numReviewsforAc++;
       }
     }
@@ -452,16 +452,19 @@ public class OperatorManagementSystem {
     Activity givenAcToReview = findActivitybyActivityId(activityId);
 
     //Creates Id for Review specifically, should increment
-    String reviewId = givenAcToReview.getId() + "R" + revCount(givenAcToReview);
+    String reviewId = givenAcToReview.getId() + "-R" + revCount(givenAcToReview);
 
     //Splits inputted array into relevant fields
     String reviewerName = options[0];
-    String anonymous = options[1];
+    String anonymousBoolText = options[1];
     int ratingUnrounded = Integer.parseInt(options[2]);
     String reviewText = options[3];
 
     //Create new public review
     Review givenPublicReview = new Review(ReviewType.PUBLIC, reviewerName, reviewText, reviewId);
+
+    //Adds new review to master list
+    allReviews.add(givenPublicReview);
 
     //Prints succesful public review made
     givenPublicReview.printAddReview(givenAcToReview.getName());
@@ -478,10 +481,22 @@ public class OperatorManagementSystem {
     Activity givenAcToReview = findActivitybyActivityId(activityId);
 
     //Creates Id for Review specifically, should increment
-    String reviewId = givenAcToReview.getId() + "R1";
+    String reviewId = givenAcToReview.getId() + "-R" + revCount(givenAcToReview);
 
-    //Prints successful private review message
-    MessageCli.REVIEW_ADDED.printMessage("Private", reviewId, givenAcToReview.getName());
+    String reviewerName = options[0];
+    String email = options[1];
+    int ratingUnrounded = Integer.parseInt(options[2]);
+    String reviewText = options[3];
+    String followUpBoolText = options[4];
+
+    //Create new public review
+    Review givenPrivateReview = new Review(ReviewType.PRIVATE, reviewerName, reviewText, reviewId);
+
+    //Adds new review to master list
+    allReviews.add(givenPrivateReview);
+
+    //Prints succesful public review made
+    givenPrivateReview.printAddReview(givenAcToReview.getName());
   }
 
   public void addExpertReview(String activityId, String[] options) {
@@ -495,10 +510,21 @@ public class OperatorManagementSystem {
     Activity givenAcToReview = findActivitybyActivityId(activityId);
 
     //Creates Id for Review specifically, should increment
-    String reviewId = givenAcToReview.getId() + "R1";
+    String reviewId = givenAcToReview.getId() + "-R" + revCount(givenAcToReview);
 
-    //Prints successful expert review message
-    MessageCli.REVIEW_ADDED.printMessage("Expert", reviewId, givenAcToReview.getName());
+    String reviewerName = options[0];
+    int ratingUnrounded = Integer.parseInt(options[1]);
+    String reviewText = options[2];
+    String wouldReccomendBoolText = options[3];
+
+    //Create new public review
+    Review givenExpertReview = new Review(ReviewType.EXPERT, reviewerName, reviewText, reviewId);
+
+    //Adds new review to master list
+    allReviews.add(givenExpertReview);
+
+    //Prints succesful public review made
+    givenExpertReview.printAddReview(givenAcToReview.getName());
   }
 
   public void displayReviews(String activityId) {
