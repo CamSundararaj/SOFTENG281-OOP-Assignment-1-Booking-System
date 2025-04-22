@@ -432,16 +432,45 @@ public class OperatorManagementSystem {
     //-so that activity fields can be utilised
     Activity givenAcToReview = findActivitybyActivityId(activityId);
 
+    //Creates Id for Review specifically, should increment
+    String reviewId = givenAcToReview.getId() + "R1";
+
     //Prints successful public review message
-    MessageCli.REVIEW_ADDED.printMessage("Public",givenAcToReview.getId(),givenAcToReview.getName());
+    MessageCli.REVIEW_ADDED.printMessage("Public",reviewId,givenAcToReview.getName());
   }
 
   public void addPrivateReview(String activityId, String[] options) {
-    // TODO implement
+    //Checks for valid activity id to add review, if not throws error
+    if(!hasValidAcId(activityId)){
+      return;
+    }
+
+    //Finds the activity for which the review is being added-
+    //-so that activity fields can be utilised
+    Activity givenAcToReview = findActivitybyActivityId(activityId);
+
+    //Creates Id for Review specifically, should increment
+    String reviewId = givenAcToReview.getId() + "R1";
+
+    //Prints successful private review message
+    MessageCli.REVIEW_ADDED.printMessage("Private",reviewId,givenAcToReview.getName());
   }
 
   public void addExpertReview(String activityId, String[] options) {
-    // TODO implement
+    //Checks for valid activity id to add review, if not throws error
+    if(!hasValidAcId(activityId)){
+      return;
+    }
+
+    //Finds the activity for which the review is being added-
+    //-so that activity fields can be utilised
+    Activity givenAcToReview = findActivitybyActivityId(activityId);
+
+    //Creates Id for Review specifically, should increment
+    String reviewId = givenAcToReview.getId() + "R1";
+
+    //Prints successful expert review message
+    MessageCli.REVIEW_ADDED.printMessage("Expert",reviewId,givenAcToReview.getName());
   }
 
   public void displayReviews(String activityId) {
