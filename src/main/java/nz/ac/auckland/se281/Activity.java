@@ -15,6 +15,16 @@ public class Activity {
     this.id = id;
   }
 
+  //Returns name of given activity
+  public String getName() {
+    return this.name;
+  }
+
+  //Returns ActivityType enum of given activity
+  public ActivityType getType() {
+    return this.type;
+  }
+
   //Returns the ID associated with the activity
   public String getId() {
     return this.id;

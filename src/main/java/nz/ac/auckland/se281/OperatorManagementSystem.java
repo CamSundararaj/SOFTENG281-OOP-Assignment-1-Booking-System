@@ -189,6 +189,19 @@ public class OperatorManagementSystem {
     return false;
   }
 
+    //Finds an operator given their id
+    private Operator findOperatorById(String givenOpId) {
+      //Loop through every operator to see which one the id refers to
+      for (Operator operator : allOperators) {
+        if (operator.getId().equals(givenOpId)) {
+          return operator; //If id is equal return that operator
+        }
+      }
+  
+      //Id already checked to be valid, but default return value null
+      return null;
+    }
+
   public void viewActivities(String operatorId) {
     //Checks if inputted id is valid
     if (!hasValidOperatorId(operatorId)) {
@@ -198,13 +211,16 @@ public class OperatorManagementSystem {
     }
 
     int numActivities = 0; //Stores how many activities a given operator has
+    Operator givenOpforActivities = findOperatorById(operatorId); //Finds the operator who's activities are being found
 
+    //Finds how many activities the given operator has
     for(Activity ac : allActivities){
       if (ac.getId().contains(operatorId)) {
         numActivities++;        
       }
     }
 
+    //Prints found message depending on how many activities there are to print
     if (numActivities == 1) {
       //Prints there is a singular activity found
       MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
@@ -214,6 +230,13 @@ public class OperatorManagementSystem {
     } else {
       //Prints there are no activities found
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+    }
+
+    //Prints all relevant activities in correct format
+    for(Activity ac : allActivities){
+      if (ac.getId().contains(operatorId)) {
+        MessageCli.ACTIVITY_ENTRY.printMessage(ac.getName(), ac.getId(), ac.getType().toString(), givenOpforActivities.getName());     
+      }
     }
   }
 
@@ -227,19 +250,6 @@ public class OperatorManagementSystem {
       //If name is long enough return true
       return true;
     }
-  }
-
-  //Finds an operator given their id
-  private Operator findOperatorById(String givenOpId) {
-    //Loop through every operator to see which one the id refers to
-    for (Operator operator : allOperators) {
-      if (operator.getId().equals(givenOpId)) {
-        return operator; //If id is equal return that operator
-      }
-    }
-
-    //Id already checked to be valid, but default return value null
-    return null;
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
