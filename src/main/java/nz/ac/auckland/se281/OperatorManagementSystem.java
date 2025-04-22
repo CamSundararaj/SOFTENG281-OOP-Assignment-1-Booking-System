@@ -422,8 +422,7 @@ public class OperatorManagementSystem {
       }
     }
 
-    //If no matching Id is found, it is an invalid id so error is thrown
-    MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(acId);
+    //If no matching Id is found, it is an invalid id
     return false;
   }
 
@@ -444,6 +443,7 @@ public class OperatorManagementSystem {
   public void addPublicReview(String activityId, String[] options) {
     //Checks for valid activity id to add review, if not throws error
     if (!hasValidAcId(activityId)) {
+      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
       return;
     }
 
@@ -473,6 +473,7 @@ public class OperatorManagementSystem {
   public void addPrivateReview(String activityId, String[] options) {
     //Checks for valid activity id to add review, if not throws error
     if (!hasValidAcId(activityId)) {
+      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
       return;
     }
 
@@ -502,6 +503,7 @@ public class OperatorManagementSystem {
   public void addExpertReview(String activityId, String[] options) {
     //Checks for valid activity id to add review, if not throws error
     if (!hasValidAcId(activityId)) {
+      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
       return;
     }
 
@@ -528,11 +530,35 @@ public class OperatorManagementSystem {
   }
 
   public void displayReviews(String activityId) {
+    //Throws error if inputted id is invalid
+    if (!hasValidAcId(activityId)) {
+      MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
+      return;
+    }
+
+    //Keeps track of how many reviews meet the activity id search query to adjust the 'found' message
+    int numReviewsToDisplay = 0;
+
+    //Increment for every review of an activity found
+    for (Review rev : allReviews) {
+      if (rev.getId().contains(activityId)) {
+        numReviewsToDisplay++;
+      }
+    }
+
     //Find the activity for which reviews will be displayed
     Activity givenAc = findActivitybyActivityId(activityId);
 
-    //Automatically set it so no reviews are available or set
-    MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", givenAc.getName());
+    if(numReviewsToDisplay == 1) {
+      //For singular review found
+      MessageCli.REVIEWS_FOUND.printMessage("is", "1", "", givenAc.getName());
+    } else if (numReviewsToDisplay >= 2) {
+      //For multiple reviews found
+      MessageCli.REVIEWS_FOUND.printMessage("are", "" + numReviewsToDisplay, "s", givenAc.getName());
+    } else {
+      //For no reviews found
+      MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", givenAc.getName());
+    }
   }
 
   public void endorseReview(String reviewId) {

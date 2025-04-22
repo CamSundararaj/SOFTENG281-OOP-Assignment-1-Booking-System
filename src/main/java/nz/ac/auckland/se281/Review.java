@@ -36,4 +36,10 @@ public class Review {
   public void printAddReview(String acName) {
     MessageCli.REVIEW_ADDED.printMessage(this.type.toString(), this.id, acName);
   }
+
+  //Displays review entry info when searched for
+  public void displayReview(){
+    MessageCli.REVIEW_ENTRY_HEADER.printMessage("" + rating, "5", type.toString(), id, reviewerName);
+    MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(reviewText);
+  }
 }
