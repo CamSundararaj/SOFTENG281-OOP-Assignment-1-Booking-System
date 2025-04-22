@@ -660,52 +660,79 @@ public class OperatorManagementSystem {
     }
   }
 
-  //Finds what location the activity of a review is in
-  private Location findReviewLocationn(Review review) {
-    for (Operator operator : allOperators) {
-      if (review.getId().contains(operator.getId())) {
-        return operator.getLocation(); //If the operator Id is in the review Id they must be connected
-      }
-    }
+  //Returns whether the given activity occurs at the given location
+  private boolean activityIsInLocation(Activity act, Location loc) {
+    Operator givenOp = findOperatorByAcId(act.getId()); //Find operator of activity
 
-    return null;
+    //Compare activity operator location to given location via english name
+    if (givenOp.getLocation().getNameEnglish().equals(loc.getNameEnglish())) {
+      return true;
+    } else {
+      return false;
+    }
   }
 
-  //Finds what activity a given review is reviewing
-  private Activity findActivityFromReview(Review review) {
-    for (Activity activity : allActivities) {
-      if (review.getId().contains(activity.getId())) {
-        return activity; //If the activity id is in the review Id they must be connected
-      }
+  //Returns whether teh given review is of the given activity
+  private boolean reviewIsOfActivityInLocation(Review rev, Activity activity) {
+    //If the review id contains the activity id the review must be of that activity
+    if (rev.getId().contains(activity.getId())) {
+      return true;
+    } else {
+      return false;
     }
-
-
-    return null;
   }
 
   public void displayTopActivities() {
-    Activity topActivity = null; //Holds the top activity
-    int topRating = 0; //Holds rating
+    //Values to calculate average
+    int sum = 0;
+    int numVal = 0;
 
-    //Goes through each location enum value and prints top activity by average score
+    //Find average of a given activity
+    int currentAvg = 0;
+
+    //Holds top avg rating and top activity
+    int topAvg = 0;
+    Activity topActivity = null;
+
+    //For each location
     for (Location location : Location.values()) {
-      topRating = 0; //Reset rating avg every location
+      //For each activity
+      for (Activity activity : allActivities) {
+        //Reset averaging values
+        sum = 0;
+        numVal = 0;
 
-      //Loops through every review
-      for (Review review : allReviews) {
-        //Checks if the location of a activity's review is the same as the current location checking against
-        if (findReviewLocationn(review).getNameEnglish().equals(location.getNameEnglish())) {
-          topRating = review.getRating(); //If a review is found in a location set rating to that
-          topActivity = findActivityFromReview(review); //If a review is found, set top activity to whatever it is reviewing
+        // *For each activity in the given location
+        if (activityIsInLocation(activity, location)) {
+          //For each review
+          for (Review review : allReviews) {
+            // *For each review of a given activity in the given location
+            if (reviewIsOfActivityInLocation(review,activity)) {
+              //Get averaging values summing from each review
+              sum += review.getRating();
+              numVal++;
+            }
+          }
+          
+          //Take average of ratings (avoid division by 0)
+          if (numVal != 0) {
+            currentAvg = sum / numVal;
+          }
+          
+          //If average of ratings from this given activity is higher, it is a more popular activity and replaces the current values for 'top activity'
+          if (currentAvg > topAvg) {
+            topAvg = currentAvg;
+            topActivity = activity;
+          }
         }
       }
-      
-      //0 top rating means no reviews were found in a location (min 1)
-      if (topRating == 0) { 
+
+      //No average means no reviews were found, so default nothing found message prints
+      if (topAvg == 0) {
         MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.getFullName());
       } else {
-        //Print whatever the top rating and activity found were for that location
-        MessageCli.TOP_ACTIVITY.printMessage(location.getFullName(), topActivity.getName(), "" + topRating);
+        //Otherwise print top activity information
+        MessageCli.TOP_ACTIVITY.printMessage(location.getFullName(), topActivity.getName(), "" + topAvg);
       }
     }
   }

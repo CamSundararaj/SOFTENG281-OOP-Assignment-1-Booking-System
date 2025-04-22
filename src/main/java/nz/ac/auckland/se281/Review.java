@@ -32,7 +32,7 @@ abstract class Review {
     return this.id;
   }
 
-  //Returns a review instance's id
+  //Returns a review instance's rating (1-5)
   public int getRating() {
     return this.rating;
   }
