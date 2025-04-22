@@ -189,6 +189,9 @@ public class OperatorManagementSystem {
       MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
       return;
     }
+
+    //Automatically assumes there are no activities for a given operator
+    MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
