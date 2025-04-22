@@ -6,6 +6,8 @@ import nz.ac.auckland.se281.Types.Location;
 
 import nz.ac.auckland.se281.Types.ActivityType;
 
+import nz.ac.auckland.se281.Types.ReviewType;
+
 public class OperatorManagementSystem {
 
   //Array list to track all created operators
@@ -425,6 +427,20 @@ public class OperatorManagementSystem {
     return false;
   }
 
+  //Counts which review # for a given activity it is
+  private int revCount(Activity ac) {
+    int numReviewsforAc = 1; //Assumes the review is the first review
+
+    //Loop through every review, if a review is found for an activity increment number of reviews
+    for(Review re : allReviews){
+      if(re.getId().contains(ac.getId())) {
+        numReviewsforAc++;
+      }
+    }
+
+    return numReviewsforAc;
+  }
+
   public void addPublicReview(String activityId, String[] options) {
     //Checks for valid activity id to add review, if not throws error
     if (!hasValidAcId(activityId)) {
@@ -436,10 +452,19 @@ public class OperatorManagementSystem {
     Activity givenAcToReview = findActivitybyActivityId(activityId);
 
     //Creates Id for Review specifically, should increment
-    String reviewId = givenAcToReview.getId() + "R1";
+    String reviewId = givenAcToReview.getId() + "R" + revCount(givenAcToReview);
 
-    //Prints successful public review message
-    MessageCli.REVIEW_ADDED.printMessage("Public", reviewId, givenAcToReview.getName());
+    //Splits inputted array into relevant fields
+    String reviewerName = options[0];
+    String anonymous = options[1];
+    int ratingUnrounded = Integer.parseInt(options[2]);
+    String reviewText = options[3];
+
+    //Create new public review
+    Review givenPublicReview = new Review(ReviewType.PUBLIC, reviewerName, reviewText, reviewId);
+
+    //Prints succesful public review made
+    givenPublicReview.printAddReview(givenAcToReview.getName());
   }
 
   public void addPrivateReview(String activityId, String[] options) {

@@ -7,11 +7,23 @@ public class Review {
   protected ReviewType type;
   protected String reviewerName;
   protected String reviewText;
+  protected String id;
 
-  public Review(ReviewType type, String reviewerName, String reviewText) {
+  public Review(ReviewType type, String reviewerName, String reviewText, String id) {
     //Constructor method for 3 instance fields
     this.type = type;
     this.reviewerName = reviewerName;
     this.reviewText = reviewText;
+    this.id = id;
+  }
+  
+  //Returns a review instance's id
+  public String getId() {
+    return this.id;
+  }
+
+  //Prints succesful creation message
+  public void printAddReview(String acName) {
+    MessageCli.REVIEW_ADDED.printMessage(this.type.toString(), this.id, acName);
   }
 }
