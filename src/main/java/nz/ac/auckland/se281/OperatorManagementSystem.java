@@ -549,7 +549,8 @@ public class OperatorManagementSystem {
     //Find the activity for which reviews will be displayed
     Activity givenAc = findActivitybyActivityId(activityId);
 
-    if(numReviewsToDisplay == 1) {
+    //Provides quantity-specific found message
+    if (numReviewsToDisplay == 1) {
       //For singular review found
       MessageCli.REVIEWS_FOUND.printMessage("is", "1", "", givenAc.getName());
     } else if (numReviewsToDisplay >= 2) {
@@ -558,6 +559,13 @@ public class OperatorManagementSystem {
     } else {
       //For no reviews found
       MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", givenAc.getName());
+    }
+
+    //Display every review found for the given activity
+    for (Review rev : allReviews) {
+      if (rev.getId().contains(activityId)) {
+        rev.displayReview();
+      }
     }
   }
 

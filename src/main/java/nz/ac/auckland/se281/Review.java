@@ -18,11 +18,11 @@ public class Review {
     this.id = id;
 
     //Adjust to nearest valid rating
-    if(ratingUnrounded < 1) {
+    if (ratingUnrounded < 1) {
       rating = 1;
     } else if (ratingUnrounded > 5) {
       rating = 5;
-    } else{
+    } else {
       rating = ratingUnrounded;
     }
   }
@@ -37,8 +37,8 @@ public class Review {
     MessageCli.REVIEW_ADDED.printMessage(this.type.toString(), this.id, acName);
   }
 
-  //Displays review entry info when searched for
-  public void displayReview(){
+  //Displays base review entry info when searched for
+  public void displayReview() {
     MessageCli.REVIEW_ENTRY_HEADER.printMessage("" + rating, "5", type.toString(), id, reviewerName);
     MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(reviewText);
   }

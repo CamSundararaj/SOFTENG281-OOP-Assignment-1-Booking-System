@@ -4,7 +4,6 @@ import nz.ac.auckland.se281.Types.ReviewType;
 
 public class PublicReview extends Review {
   private boolean anonymous;
-  private int rating;
 
   public PublicReview(ReviewType type, String reviewerName, String reviewText, String id, String anonymousBoolText, int ratingUnrounded) {
     //calls super constructor for main review info
