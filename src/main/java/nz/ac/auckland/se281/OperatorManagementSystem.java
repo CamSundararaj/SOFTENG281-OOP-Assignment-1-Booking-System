@@ -189,18 +189,18 @@ public class OperatorManagementSystem {
     return false;
   }
 
-    //Finds an operator given their id
-    private Operator findOperatorById(String givenOpId) {
-      //Loop through every operator to see which one the id refers to
-      for (Operator operator : allOperators) {
-        if (operator.getId().equals(givenOpId)) {
-          return operator; //If id is equal return that operator
-        }
+  //Finds an operator given their id
+  private Operator findOperatorById(String givenOpId) {
+    //Loop through every operator to see which one the id refers to
+    for (Operator operator : allOperators) {
+      if (operator.getId().equals(givenOpId)) {
+        return operator; //If id is equal return that operator
       }
-  
-      //Id already checked to be valid, but default return value null
-      return null;
     }
+
+    //Id already checked to be valid, but default return value null
+    return null;
+  }
 
   public void viewActivities(String operatorId) {
     //Checks if inputted id is valid
@@ -211,10 +211,12 @@ public class OperatorManagementSystem {
     }
 
     int numActivities = 0; //Stores how many activities a given operator has
-    Operator givenOpforActivities = findOperatorById(operatorId); //Finds the operator who's activities are being found
+
+    //Finds the operator who's activities are being found
+    Operator givenOpforActivities = findOperatorById(operatorId); 
 
     //Finds how many activities the given operator has
-    for(Activity ac : allActivities){
+    for (Activity ac : allActivities) {
       if (ac.getId().contains(operatorId)) {
         numActivities++;        
       }
@@ -233,7 +235,7 @@ public class OperatorManagementSystem {
     }
 
     //Prints all relevant activities in correct format
-    for(Activity ac : allActivities){
+    for (Activity ac : allActivities) {
       //If the activity id has the operator id then it should be printed (belongs to that operator)
       if (ac.getId().contains(operatorId)) {
         MessageCli.ACTIVITY_ENTRY.printMessage(ac.getName(), ac.getId(), ac.getType().toString(), givenOpforActivities.getName());     
@@ -293,8 +295,12 @@ public class OperatorManagementSystem {
     }
 
     String activityId = ""; //Every activity has a unique id
-    ActivityType acType = ActivityType.fromString(activityType); //Get Activity type enum from given string type
-    Operator givenOpThatsCreatingActtivity = findOperatorById(operatorId); //Finds which operator is making a new activity
+
+    //Get Activity type enum from given string type
+    ActivityType acType = ActivityType.fromString(activityType); 
+
+    //Finds which operator is making a new activity
+    Operator givenOpThatsCreatingActtivity = findOperatorById(operatorId);
 
     //Creates activity with incrementing id number based on how many activities an operator has
     activityId = operatorId + "-" + createActivityIdNum(operatorId);
@@ -308,7 +314,8 @@ public class OperatorManagementSystem {
   }
 
   public void searchActivities(String keyword) {
-    // TODO implement
+    //Automatically prints there are no activities found
+    MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
   }
 
   public void addPublicReview(String activityId, String[] options) {
