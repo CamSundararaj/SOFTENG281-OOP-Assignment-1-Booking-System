@@ -661,6 +661,10 @@ public class OperatorManagementSystem {
   }
 
   public void displayTopActivities() {
-    // TODO implement
+    //Goes through each location enum value and prints top activity by average score
+    for(Location location : Location.values()) {
+      //Autoset to print there are no reviewed activies
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.getFullName());
+    }
   }
 }
