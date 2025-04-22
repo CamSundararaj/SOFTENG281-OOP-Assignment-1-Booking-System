@@ -314,14 +314,20 @@ public class OperatorManagementSystem {
   }
 
   //Whether or not the given activity meets the search criteria via keyword
-  private boolean isAnActivityBeingSearchedFor(String keyword, String acName, ActivityType acType){
+  private boolean isAnActivityBeingSearchedFor(String keyword, String acName, ActivityType acType, Operator acOperator){
+    Location location = acOperator.getLocation();
+
     keyword = keyword.toLowerCase(); //Keep all strings lowercase so they are comparable
+    
 
     if (keyword.equals("*")) { // * returns all activities so the given activiy is always being searched for
       return true; 
     } else if (acName.toLowerCase().contains(keyword)) { //Checks if the activity name contains the keyword
       return true; 
-    } else if (acType.toString().toLowerCase().contains(keyword)) {
+    } else if (acType.toString().toLowerCase().contains(keyword)) { //Checks if the activity type contains the keyword
+      return true;
+    } else if(location.getNameEnglish().toLowerCase().contains(keyword) || location.getNameTeReo().toLowerCase().contains(keyword) || location.getLocationAbbreviation().toLowerCase().contains(keyword)){
+      //Checks if the location in english, maori, or abbreviation contains the keyword
       return true;
     }
 
@@ -347,8 +353,11 @@ public class OperatorManagementSystem {
     
     //Counts how many activities fulfill the search condition
     for (Activity ac : allActivities) {
-      if (isAnActivityBeingSearchedFor(keyword, ac.getName(), ac.getType())) {
+      Operator givenOpforActivities = findOperatorByAcId(ac.getId()); //Finds operator for a given activity
+
+      if (isAnActivityBeingSearchedFor(keyword, ac.getName(), ac.getType(),givenOpforActivities)) {
         numActivitiesFound++;
+        //Increments how many activities meet the search criteria to adjust found message
       }
     }
 
@@ -366,9 +375,9 @@ public class OperatorManagementSystem {
 
     //Searches through every activity and prints every activity that meets the search query in activity name, type
     for (Activity ac : allActivities) {
-      if (isAnActivityBeingSearchedFor(keyword, ac.getName(), ac.getType())) {
-        Operator givenOpforActivities = findOperatorByAcId(ac.getId()); //Finds operator for a given activity
-        
+      Operator givenOpforActivities = findOperatorByAcId(ac.getId()); //Finds operator for a given activity
+
+      if (isAnActivityBeingSearchedFor(keyword, ac.getName(), ac.getType(),givenOpforActivities)) {       
         //Prints out given activity as it met search query
         MessageCli.ACTIVITY_ENTRY.printMessage(ac.getName(), ac.getId(), ac.getType().toString(), givenOpforActivities.getName());
       }
