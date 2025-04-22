@@ -14,5 +14,10 @@ public class Activity {
     this.type = type;
     this.id = id;
   }
+
+  //Returns the ID associated with the activity
+  public String getId() {
+    return this.id;
+  }
   
 }

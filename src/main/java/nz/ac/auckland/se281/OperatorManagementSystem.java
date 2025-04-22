@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 import nz.ac.auckland.se281.Types.Location;
 
-import nz.ac.auckland.se281.Types.ActivityType;;
+import nz.ac.auckland.se281.Types.ActivityType;
 
 public class OperatorManagementSystem {
 
@@ -191,14 +191,30 @@ public class OperatorManagementSystem {
 
   public void viewActivities(String operatorId) {
     //Checks if inputted id is valid
-    if(!hasValidOperatorId(operatorId)) {
+    if (!hasValidOperatorId(operatorId)) {
       //Throws error if id is invalid (doesn't exist)
       MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
       return;
     }
 
-    //Automatically assumes there are no activities for a given operator
-    MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+    int numActivities = 0; //Stores how many activities a given operator has
+
+    for(Activity ac : allActivities){
+      if (ac.getId().contains(operatorId)) {
+        numActivities++;        
+      }
+    }
+
+    if (numActivities == 1) {
+      //Prints there is a singular activity found
+      MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+    } else if (numActivities >= 2) {
+      //Prints there are multiple activities found
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "" + numActivities, "ies", ":");
+    } else {
+      //Prints there are no activities found
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+    }
   }
 
 
@@ -216,8 +232,8 @@ public class OperatorManagementSystem {
   //Finds an operator given their id
   private Operator findOperatorById(String givenOpId) {
     //Loop through every operator to see which one the id refers to
-    for(Operator operator : allOperators) {
-      if(operator.getId().equals(givenOpId)){
+    for (Operator operator : allOperators) {
+      if (operator.getId().equals(givenOpId)) {
         return operator; //If id is equal return that operator
       }
     }
@@ -247,6 +263,9 @@ public class OperatorManagementSystem {
 
     //Creates default activity id of 1
     activityId = operatorId + "-001";
+
+    //Adds new activity to full list
+    allActivities.add(new Activity(activityName, acType, activityId));
 
     //Prints succesful activity creation
     MessageCli.ACTIVITY_CREATED.printMessage(activityName, activityId, acType.toString(), givenOpThatsCreatingActtivity.getName());
