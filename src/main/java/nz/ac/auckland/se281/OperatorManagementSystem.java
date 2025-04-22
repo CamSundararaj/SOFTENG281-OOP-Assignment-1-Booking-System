@@ -395,8 +395,25 @@ public class OperatorManagementSystem {
     }
   }
 
+  //Returns whether an activity exists for a given activity id
+  private boolean hasValidAcId(String acId) {
+    for (Activity ac : allActivities) {
+      if(ac.getId().equals(acId)){
+        //If an activity is found with the same unique qualifier then it must exist
+        return true;
+      }
+    }
+
+    //If no matching Id is found, it is an invalid id so error is thrown
+    MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(acId);
+    return false;
+  }
+
   public void addPublicReview(String activityId, String[] options) {
-    // TODO implement
+    //Checks for valid activity id to add review, if not throws error
+    if(!hasValidAcId(activityId)){
+      return;
+    }
   }
 
   public void addPrivateReview(String activityId, String[] options) {
@@ -426,7 +443,7 @@ public class OperatorManagementSystem {
     Activity givenAc = findActivitybyActivityId(activityId);
 
     //Automatically set it so no reviews are available or set
-    MessageCli.REVIEWS_FOUND.printMessage("are","no","s",givenAc.getName());
+    MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s",givenAc.getName());
   }
 
   public void endorseReview(String reviewId) {
