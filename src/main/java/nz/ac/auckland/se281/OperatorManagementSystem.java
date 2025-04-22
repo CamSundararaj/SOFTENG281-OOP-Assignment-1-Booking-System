@@ -314,13 +314,15 @@ public class OperatorManagementSystem {
   }
 
   //Whether or not the given activity meets the search criteria via keyword
-  private boolean isAnActivityBeingSearchedFor(String keyword, String acName){
+  private boolean isAnActivityBeingSearchedFor(String keyword, String acName, ActivityType acType){
     keyword = keyword.toLowerCase(); //Keep all strings lowercase so they are comparable
 
     if (keyword.equals("*")) { // * returns all activities so the given activiy is always being searched for
       return true; 
     } else if (acName.toLowerCase().contains(keyword)) { //Checks if the activity name contains the keyword
       return true; 
+    } else if (acType.toString().toLowerCase().contains(keyword)) {
+      return true;
     }
 
     //If not being searched for, don't return to user
@@ -345,7 +347,7 @@ public class OperatorManagementSystem {
     
     //Counts how many activities fulfill the search condition
     for (Activity ac : allActivities) {
-      if (isAnActivityBeingSearchedFor(keyword, ac.getName())) {
+      if (isAnActivityBeingSearchedFor(keyword, ac.getName(), ac.getType())) {
         numActivitiesFound++;
       }
     }
@@ -362,9 +364,9 @@ public class OperatorManagementSystem {
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
     }
 
-    //Searches through every activity and prints every activity that meets the search query in activity name, type, or operator location
+    //Searches through every activity and prints every activity that meets the search query in activity name, type
     for (Activity ac : allActivities) {
-      if (isAnActivityBeingSearchedFor(keyword, ac.getName())) {
+      if (isAnActivityBeingSearchedFor(keyword, ac.getName(), ac.getType())) {
         Operator givenOpforActivities = findOperatorByAcId(ac.getId()); //Finds operator for a given activity
         
         //Prints out given activity as it met search query
