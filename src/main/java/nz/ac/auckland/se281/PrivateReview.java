@@ -5,6 +5,7 @@ import nz.ac.auckland.se281.Types.ReviewType;
 public class PrivateReview extends Review {
   private String email;
   private boolean followUp;
+  private String resolveMessage = null;
 
   //ReviewType.PRIVATE, reviewerName, reviewText, reviewId, ratingUnrounded
   public PrivateReview(String reviewerName, String reviewText, String id, int ratingUnrounded, String email, String followUpBoolText) {
@@ -20,6 +21,11 @@ public class PrivateReview extends Review {
       followUp = false;
     }
   }
+
+  //Set resolve response for a follow-up'd private review
+  public void setResolveMessage (String msg) {
+    resolveMessage = msg;
+  }
   
   @Override
   public void displayReview() {
@@ -28,8 +34,15 @@ public class PrivateReview extends Review {
 
     //Display the status of following up on the private review
     if (followUp) {
-      MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(email);
+      //If followUp is requested and there is no resolve message-
+      //-then a follow up is needed otherwise print resolve response
+      if (resolveMessage == null){
+        MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(email);
+      } else {
+        MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(resolveMessage);
+      }
     } else {
+      //No follow up request means empty resolve message
       MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
     }
   }

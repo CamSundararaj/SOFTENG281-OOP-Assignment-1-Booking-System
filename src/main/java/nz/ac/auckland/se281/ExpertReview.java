@@ -1,7 +1,7 @@
 package nz.ac.auckland.se281;
 import nz.ac.auckland.se281.Types.ReviewType;
 
-public class ExpertReview extends Review{
+public class ExpertReview extends Review {
   private boolean wouldRecommend;
 
   public ExpertReview(String reviewerName, String reviewText, String id, int ratingUnrounded, String wouldRecommendBoolText) {

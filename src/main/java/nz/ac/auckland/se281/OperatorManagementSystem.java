@@ -610,9 +610,9 @@ public class OperatorManagementSystem {
       MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
     } else {
       //Must be public review so can cast to subclass from review
-      PublicReview givenPR = (PublicReview) givenReview;
+      PublicReview givenPublicReview = (PublicReview) givenReview;
 
-      givenPR.setEndorsed(); //Endorse the review
+      givenPublicReview.setEndorsed(); //Endorse the review
       MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
     }
   }
@@ -622,6 +622,20 @@ public class OperatorManagementSystem {
     if (!isValidReviewId(reviewId)) {
       MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
       return;
+    }
+
+    //As id is confirmed valid we can find which review it refers to
+    Review givenReview = findReviewFromRevId(reviewId);
+
+    //If the review is not a private review it cannot be resolved
+    if (!(givenReview instanceof PrivateReview)) {
+      MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
+    } else {
+      //Must be private review so can cast to subclass from review
+      PrivateReview givenPrivateReview = (PrivateReview) givenReview;
+
+      givenPrivateReview.setResolveMessage(response); //Resolve the review
+      MessageCli.REVIEW_RESOLVED.printMessage(reviewId); //Succesful resolve
     }
   }
 
