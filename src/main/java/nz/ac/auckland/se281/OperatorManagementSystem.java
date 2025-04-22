@@ -327,12 +327,24 @@ public class OperatorManagementSystem {
     return false;
   }
 
+  //Returns the operator for a given activity
+  private Operator findOperatorByAcId(String acId) {
+    //Searched every operator. Activity belongs to operator if the activity id has the operator id within it.
+    for (Operator operator : allOperators) {
+      if (acId.contains(operator.getId())) {
+        return operator;
+      }
+    }
+
+    return null;
+  }
+
   //The SEARCH_ACTIVITIES command searches for activities by keyword in the activity name or type or operator location.
   public void searchActivities(String keyword) {
     int numActivitiesFound = 0; //Counts how many activities are to be returned in  a given query.
     
     //Counts how many activities fulfill the search condition
-    for(Activity ac : allActivities) {
+    for (Activity ac : allActivities) {
       if (isAnActivityBeingSearchedFor(keyword, ac.getName())) {
         numActivitiesFound++;
       }
@@ -348,6 +360,16 @@ public class OperatorManagementSystem {
     } else {
       //Prints there are no activities found
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+    }
+
+    //Searches through every activity and prints every activity that meets the search query in activity name, type, or operator location
+    for (Activity ac : allActivities) {
+      if (isAnActivityBeingSearchedFor(keyword, ac.getName())) {
+        Operator givenOpforActivities = findOperatorByAcId(ac.getId()); //Finds operator for a given activity
+        
+        //Prints out given activity as it met search query
+        MessageCli.ACTIVITY_ENTRY.printMessage(ac.getName(), ac.getId(), ac.getType().toString(), givenOpforActivities.getName());
+      }
     }
   }
 
