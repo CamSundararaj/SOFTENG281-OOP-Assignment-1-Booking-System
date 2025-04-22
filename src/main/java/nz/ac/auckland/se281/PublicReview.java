@@ -5,9 +5,9 @@ import nz.ac.auckland.se281.Types.ReviewType;
 public class PublicReview extends Review {
   private boolean anonymous;
 
-  public PublicReview(ReviewType type, String reviewerName, String reviewText, String id, String anonymousBoolText, int ratingUnrounded) {
+  public PublicReview(String reviewerName, String reviewText, String id, String anonymousBoolText, int ratingUnrounded) {
     //calls super constructor for main review info
-    super(type, reviewerName, reviewText, id, ratingUnrounded);
+    super(ReviewType.PUBLIC, reviewerName, reviewText, id, ratingUnrounded);
 
     //Turn yes or no answer into boolean for anonymity
     if (anonymousBoolText.equals("y")) {

@@ -461,7 +461,7 @@ public class OperatorManagementSystem {
     String reviewText = options[3];
 
     //Create new public review
-    Review givenPublicReview = new PublicReview(ReviewType.PUBLIC, reviewerName, reviewText, reviewId, anonymousBoolText, ratingUnrounded);
+    Review givenPublicReview = new PublicReview(reviewerName, reviewText, reviewId, anonymousBoolText, ratingUnrounded);
 
     //Adds new review to master list
     allReviews.add(givenPublicReview);
@@ -484,6 +484,7 @@ public class OperatorManagementSystem {
     //Creates Id for Review specifically, should increment
     String reviewId = givenAcToReview.getId() + "-R" + revCount(givenAcToReview);
 
+    //Splits inputted array into relevant fields
     String reviewerName = options[0];
     String email = options[1];
     int ratingUnrounded = Integer.parseInt(options[2]);
@@ -491,7 +492,7 @@ public class OperatorManagementSystem {
     String followUpBoolText = options[4];
 
     //Create new public review
-    Review givenPrivateReview = new Review(ReviewType.PRIVATE, reviewerName, reviewText, reviewId, ratingUnrounded);
+    Review givenPrivateReview = new PrivateReview(reviewerName, reviewText, reviewId, ratingUnrounded, email, followUpBoolText);
 
     //Adds new review to master list
     allReviews.add(givenPrivateReview);
@@ -514,6 +515,7 @@ public class OperatorManagementSystem {
     //Creates Id for Review specifically, should increment
     String reviewId = givenAcToReview.getId() + "-R" + revCount(givenAcToReview);
 
+    //Splits inputted array into relevant fields
     String reviewerName = options[0];
     int ratingUnrounded = Integer.parseInt(options[1]);
     String reviewText = options[2];
