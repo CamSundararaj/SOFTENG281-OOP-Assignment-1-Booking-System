@@ -1,11 +1,12 @@
 package nz.ac.auckland.se281;
+
 import java.util.ArrayList;
 
 import nz.ac.auckland.se281.Types.ReviewType;
 
 public class ExpertReview extends Review {
   private boolean wouldRecommend;
-  private String image = null;
+  private ArrayList<String> allImages = new ArrayList<String>(); //Create image list to print later
 
   public ExpertReview(String reviewerName, String reviewText, String id, int ratingUnrounded, String wouldRecommendBoolText) {
     //Calls super constructor for main review info
@@ -19,9 +20,9 @@ public class ExpertReview extends Review {
     }
   }
 
-  //Sets the expert review image to the given image
-  public void setImage(String imgName) {
-    image = imgName;
+  //Adds the expert review image to the array list of images
+  public void addImage(String imgName) {
+    allImages.add(imgName);
   }
 
   @Override
@@ -35,8 +36,21 @@ public class ExpertReview extends Review {
     }
 
     //Display all images related to a given expert review
-    if (image != null) {
-      MessageCli.REVIEW_ENTRY_IMAGES.printMessage(image);
+    if (allImages.size() != 0) {
+      String jointFullImageString = "";//List of all images in one string
+
+      //Concatenates all images together
+      for (String image : allImages) {
+        jointFullImageString += image;
+
+        //Add commas to list if not last image
+        if (image != allImages.getLast()) {
+          jointFullImageString += ",";
+        }
+      }
+
+      //Lists all uploaded images
+      MessageCli.REVIEW_ENTRY_IMAGES.printMessage(jointFullImageString);
     }
   }
 }

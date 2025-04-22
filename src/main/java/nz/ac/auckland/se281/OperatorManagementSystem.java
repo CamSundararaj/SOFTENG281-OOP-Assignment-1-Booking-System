@@ -655,7 +655,7 @@ public class OperatorManagementSystem {
       //Must be Expert review, so can cast to subclass from review
       ExpertReview givenExpertReview = (ExpertReview) givenReview;
 
-      givenExpertReview.setImage(imageName);; //Upload the image
+      givenExpertReview.addImage(imageName); //Upload the image to the list
       MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName,reviewId); //Succesful upload
     }
   }

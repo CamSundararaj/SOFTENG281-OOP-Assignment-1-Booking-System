@@ -23,7 +23,7 @@ public class PrivateReview extends Review {
   }
 
   //Set resolve response for a follow-up'd private review
-  public void setResolveMessage (String msg) {
+  public void setResolveMessage(String msg) {
     resolveMessage = msg;
   }
   
@@ -36,7 +36,7 @@ public class PrivateReview extends Review {
     if (followUp) {
       //If followUp is requested and there is no resolve message-
       //-then a follow up is needed otherwise print resolve response
-      if (resolveMessage == null){
+      if (resolveMessage == null) {
         MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(email);
       } else {
         MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(resolveMessage);
