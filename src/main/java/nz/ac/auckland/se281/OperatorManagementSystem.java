@@ -37,7 +37,9 @@ public class OperatorManagementSystem {
   //Provided a search query word to see if the current operators name-
   //-or location contains the given substring, and outputs all relevant operators
   public void searchOperators(String keyword) {
-    String wordToCheckFor = keyword.trim().toLowerCase(); //Input word formatted to lowercase for comparison and extraneous spaces removed
+    //Input word formatted to lowercase for comparison and extraneous spaces removed
+    String wordToCheckFor = keyword.trim().toLowerCase(); 
+    
     int numOperatorsReturned = 0; //Number of operators returned for a given query
 
     //Counts how many operators will be returned in a query
@@ -159,7 +161,7 @@ public class OperatorManagementSystem {
     String fullOperatorId = nameInitials + "-" + locationFound.getLocationAbbreviation() + "-" + idNum;
 
     //Checks that the operator has a unique name in a unique location
-    if(isValidNewOperator(operatorName, locationFound)) {
+    if (isValidNewOperator(operatorName, locationFound)) {
       //Add verified new operator to the list of all created operators
       allOperators.add(new Operator(operatorName, locationFound, fullOperatorId));
 
@@ -172,9 +174,9 @@ public class OperatorManagementSystem {
   }
 
   //Checks if the inputted id to view activities under is an actual operator's id
-  private boolean hasValidOperatorId(String opId){
+  private boolean hasValidOperatorId(String opId) {
     //Check through all operators for the inputted id
-    for(Operator op : allOperators) {
+    for (Operator op : allOperators) {
       if (op.getId().equals(opId)) {
         //If id is found return true
         return true;
@@ -187,7 +189,7 @@ public class OperatorManagementSystem {
 
   public void viewActivities(String operatorId) {
     //Checks if inputted id is valid
-    if(!hasValidOperatorId(operatorId)){
+    if(!hasValidOperatorId(operatorId)) {
       //Throws error if id is invalid (doesn't exist)
       MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
       return;
@@ -210,6 +212,8 @@ public class OperatorManagementSystem {
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
+    String activityId = "";
+
     //Checks if inputted id is valid
     if (!hasValidOperatorId(operatorId)) {
       //Throw error if id is invalid (doesn't exist)
@@ -223,6 +227,11 @@ public class OperatorManagementSystem {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
       return;
     }
+
+    activityId = operatorId + "-001";
+
+    MessageCli.ACTIVITY_CREATED.printMessage("",activityId,"","");
+
   }
 
   public void searchActivities(String keyword) {
