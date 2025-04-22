@@ -4,6 +4,8 @@ import java.util.ArrayList;
 
 import nz.ac.auckland.se281.Types.Location;
 
+import nz.ac.auckland.se281.Types.ActivityType;;
+
 public class OperatorManagementSystem {
 
   //Array list to track all created operators
@@ -211,9 +213,20 @@ public class OperatorManagementSystem {
     }
   }
 
-  public void createActivity(String activityName, String activityType, String operatorId) {
-    String activityId = "";
+  //Finds an operator given their id
+  private Operator findOperatorById(String givenOpId) {
+    //Loop through every operator to see which one the id refers to
+    for(Operator operator : allOperators) {
+      if(operator.getId().equals(givenOpId)){
+        return operator; //If id is equal return that operator
+      }
+    }
 
+    //Id already checked to be valid, but default return value null
+    return null;
+  }
+
+  public void createActivity(String activityName, String activityType, String operatorId) {
     //Checks if inputted id is valid
     if (!hasValidOperatorId(operatorId)) {
       //Throw error if id is invalid (doesn't exist)
@@ -228,9 +241,15 @@ public class OperatorManagementSystem {
       return;
     }
 
+    String activityId = ""; //Every activity has a unique id
+    ActivityType acType = ActivityType.fromString(activityType); //Get Activity type enum from given string type
+    Operator givenOpThatsCreatingActtivity = findOperatorById(operatorId); //Finds which operator is making a new activity
+
+    //Creates default activity id of 1
     activityId = operatorId + "-001";
 
-    MessageCli.ACTIVITY_CREATED.printMessage("",activityId,"","");
+    //Prints succesful activity creation
+    MessageCli.ACTIVITY_CREATED.printMessage(activityName, activityId, acType.toString(), givenOpThatsCreatingActtivity.getName());
 
   }
 
