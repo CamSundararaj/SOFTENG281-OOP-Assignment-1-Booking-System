@@ -168,9 +168,27 @@ public class OperatorManagementSystem {
     }
   }
 
+  //Checks if the inputted id to view activities under is an actual operator's id
+  private boolean hasValidOperatorId(String opId){
+    //Check through all operators for the inputted id
+    for(Operator op : allOperators) {
+      if (op.getId().equals(opId)) {
+        //If id is found return true
+        return true;
+      }
+    }
+
+    //If no matching id is found, return false
+    return false;
+  }
+
   public void viewActivities(String operatorId) {
-    //Automatically assume the operator does not exist and print error
-    MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
+    //Checks if inputted id is valid
+    if(!hasValidOperatorId(operatorId)){
+      //Throws error if id is invalid
+      MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
+      return;
+    }
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
