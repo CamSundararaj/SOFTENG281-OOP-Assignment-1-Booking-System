@@ -314,11 +314,12 @@ public class OperatorManagementSystem {
   }
 
   //Whether or not the given activity meets the search criteria via keyword
-  private boolean isAnActivityBeingSearchedFor(String keyword){
+  private boolean isAnActivityBeingSearchedFor(String keyword, String acName){
     keyword = keyword.toLowerCase(); //Keep all strings lowercase so they are comparable
 
-    if (keyword.equals("*")) {
-      // * returns all activities so the given activiy is always being searched for
+    if (keyword.equals("*")) { // * returns all activities so the given activiy is always being searched for
+      return true; 
+    } else if (acName.toLowerCase().contains(keyword)) { //Checks if the activity name contains the keyword
       return true; 
     }
 
@@ -328,11 +329,11 @@ public class OperatorManagementSystem {
 
   //The SEARCH_ACTIVITIES command searches for activities by keyword in the activity name or type or operator location.
   public void searchActivities(String keyword) {
-    int numActivitiesFound = 0;
+    int numActivitiesFound = 0; //Counts how many activities are to be returned in  a given query.
     
     //Counts how many activities fulfill the search condition
     for(Activity ac : allActivities) {
-      if (isAnActivityBeingSearchedFor(keyword)) {
+      if (isAnActivityBeingSearchedFor(keyword, ac.getName())) {
         numActivitiesFound++;
       }
     }
