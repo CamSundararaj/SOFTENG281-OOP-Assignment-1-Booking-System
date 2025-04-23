@@ -6,29 +6,29 @@ import nz.ac.auckland.se281.Types.Location;
 
 public class Operator {
 
-  //Operator main instance fields
+  // Operator main instance fields
   private String operatorName;
   private Location operatorLocation;
   private String operatorId;
 
   public Operator(String name, Location location, String id) {
-    //Constructor Method
+    // Constructor Method
     this.operatorName = name;
     this.operatorLocation = location;
     this.operatorId = id;
   }
 
-  //Returns name of given operator
+  // Returns name of given operator
   public String getName() {
     return this.operatorName;
   }
 
-  //Returns location enum of given operator
+  // Returns location enum of given operator
   public Location getLocation() {
     return this.operatorLocation;
   }
 
-  //Returns the full ID associated with the operator
+  // Returns the full ID associated with the operator
   public String getId() {
     return this.operatorId;
   }
